@@ -103,7 +103,22 @@
   "ft.elite": "Apply for Elite",
   "ft.sessions": "Inside our sessions",
   "ft.anniv": "CrossFit Anniversary",
-  "ft.gala": "Alpha Gala · Chapter I"
+  "ft.gala": "Alpha Gala · Chapter I",
+  "menu.open": "Menu",
+  "menu.close": "Close",
+  "menu.gear": "Alpha Gear",
+  "menu.soon": "Coming soon",
+  "menu.galleries": "Galleries",
+  "menu.track": "Track Friday",
+  "menu.elite": "Apply for Elite",
+  "menu.contact": "Contact",
+  "menu.follow": "Follow us",
+  "menu.lang": "Language",
+  "menu.book": "Book your first session",
+  "gear.eyebrow": "The Alpha Coaching shop",
+  "gear.h": "Alpha Gear. <em>Coming soon.</em>",
+  "gear.p": "Training wear and gear from the Alpha Coaching System, made for the way we train. Be the first to know when it drops.",
+  "gear.cta": "Tell me when it drops"
  },
  "fr": {
   "nav.system": "Le système",
@@ -209,7 +224,22 @@
   "ft.elite": "Candidater à Elite",
   "ft.sessions": "Dans nos séances",
   "ft.anniv": "Anniversaire CrossFit",
-  "ft.gala": "Alpha Gala · Chapitre I"
+  "ft.gala": "Alpha Gala · Chapitre I",
+  "menu.open": "Menu",
+  "menu.close": "Fermer",
+  "menu.gear": "Alpha Gear",
+  "menu.soon": "Bientôt",
+  "menu.galleries": "Galeries",
+  "menu.track": "Track Friday",
+  "menu.elite": "Candidater à Elite",
+  "menu.contact": "Contact",
+  "menu.follow": "Suivez-nous",
+  "menu.lang": "Langue",
+  "menu.book": "Réservez votre première séance",
+  "gear.eyebrow": "La boutique Alpha Coaching",
+  "gear.h": "Alpha Gear. <em>Bientôt disponible.</em>",
+  "gear.p": "Des tenues et équipements d'entraînement de l'Alpha Coaching System, pensés pour notre façon de nous entraîner. Soyez les premiers informés de la sortie.",
+  "gear.cta": "Prévenez-moi à la sortie"
  },
  "rw": {}
 }

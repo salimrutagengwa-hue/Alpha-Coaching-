@@ -1,0 +1,21 @@
+---
+import Editorial from '../layouts/Editorial.astro';
+import site from '../data/site.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Alpha Coaching, tell me when Alpha Gear drops.')}`;
+---
+<Editorial title="Alpha Gear · Alpha Coaching" description="Alpha Gear: training wear and gear from the Alpha Coaching System. Coming soon.">
+  <section class="gear-hero">
+    <img class="gear-logo" src={base + '/img/logo.png'} alt="" />
+    <div class="eyebrow">The Alpha Coaching shop</div>
+    <h1 class="sec-h">Alpha Gear. <em>Coming soon.</em></h1>
+    <p>Training wear and gear from the Alpha Coaching System, made for the way we train. Be the first to know when it drops.</p>
+    <a class="gbtn" href={wa} target="_blank" rel="noopener">Tell me when it drops →</a>
+  </section>
+  <style is:global>
+    .gear-hero{min-height:86svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:1100px;margin:0 auto;padding:140px max(24px,6vw) 100px;background:radial-gradient(circle at 85% 30%,rgba(23,64,209,.35),transparent 55%)}
+    .gear-logo{width:clamp(90px,12vw,150px);margin-bottom:34px}
+    .gear-hero p{color:#cfd3dc;font-size:19px;line-height:1.6;max-width:56ch;margin:24px 0 34px}
+    .gbtn{font:700 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--gold);color:#120d02;padding:18px 28px;border-radius:40px}
+  </style>
+</Editorial>

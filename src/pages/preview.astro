@@ -58,7 +58,33 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   .sel option{color:#000}
   .start{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;background:var(--gold);color:#120d02;padding:13px 20px;border-radius:30px}
   @media(max-width:1100px){.links{display:none}}
-  @media(max-width:560px){.brand span{display:none}.start{padding:11px 14px}.sel{padding:9px 9px}}
+  @media(max-width:560px){.brand span{display:none}.start{padding:11px 14px}.sel{padding:9px 9px}.tools{gap:8px}}
+  /* menu */
+  .burger{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:30px;padding:10px 14px;cursor:pointer;position:relative;z-index:60}
+  .burger span{display:block;width:18px;height:2px;background:#fff;transition:transform .35s}
+  .burger span+span{position:absolute;left:14px;top:calc(50% + 3px)}
+  .burger span:first-child{transform:translateY(-3px)}
+  .burger b{font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-left:12px}
+  .burger.x span:first-child{transform:rotate(45deg)}.burger.x span+span{transform:translateY(-3px) rotate(-45deg)}
+  .menu{position:fixed;inset:0;z-index:38;background:#0b1d55;clip-path:circle(0% at calc(100% - 50px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+  .menu.open{clip-path:circle(150% at calc(100% - 50px) 40px)}
+  .menu[hidden]{display:none}
+  .menu-in{height:100%;overflow-y:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:5vw;padding:110px max(24px,6vw) 40px}
+  .m-main a{display:flex;align-items:baseline;gap:18px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-family:var(--display);font-weight:800;font-stretch:110%;font-size:clamp(28px,4.2vw,58px);letter-spacing:-.02em;line-height:1.05;opacity:0;transform:translateY(30px)}
+  .m-main a i{font:700 12px var(--sans);letter-spacing:.2em;color:var(--gold);font-style:normal;min-width:26px}
+  .m-main a:hover span{color:var(--gold)}
+  .m-main a.gear span{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold)}
+  .m-main a em{font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;font-style:normal;background:var(--gold);color:#120d02;padding:6px 10px;border-radius:20px;align-self:center}
+  .m-side{display:flex;flex-direction:column;gap:30px;opacity:0;transform:translateY(30px)}
+  .m-block h4{font:700 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+  .m-block a,.m-block span{display:block;font-size:17px;margin-bottom:9px;color:#e6ebfa}
+  .m-side .btn{align-self:flex-start}
+  body.mlock{overflow:hidden}
+  @media(max-width:800px){.menu-in{grid-template-columns:1fr;padding-top:96px}.burger b{display:none}.burger{padding:12px 12px;width:44px;height:40px}.burger span+span{left:13px}}
+  /* start button nudge */
+  .start{position:relative}
+  .start.nudge::after{content:'';position:absolute;inset:-4px;border-radius:34px;border:2px solid var(--gold);animation:ring 1s ease-out forwards}
+  @keyframes ring{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.35)}}
   /* hero */
   .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#000}
   .hero .media{position:absolute;inset:0}
@@ -193,9 +219,32 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     <nav class="links"><a href="#system" data-i18n="nav.system">{t('nav.system')}</a><a href="#coaches" data-i18n="nav.coaches">{t('nav.coaches')}</a><a href="#sessions" data-i18n="nav.sessions">{t('nav.sessions')}</a><a href="#programmes" data-i18n="nav.programmes">{t('nav.programmes')}</a><a href="#community" data-i18n="nav.community">{t('nav.community')}</a><a href="#faq" data-i18n="nav.faq">{t('nav.faq')}</a></nav>
     <div class="tools">
       <select class="sel" id="lang" aria-label="Language">{langs.map(l => <option value={l}>{l.toUpperCase()}</option>)}</select>
-      <a class="start" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener" data-i18n="nav.start">{t('nav.start')}</a>
+      <a class="start" id="startBtn" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener" data-i18n="nav.start">{t('nav.start')}</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><b data-i18n="menu.open">{t('menu.open')}</b></button>
     </div>
   </header>
+
+  <div class="menu" id="menu" hidden>
+    <div class="menu-in">
+      <nav class="m-main">
+        <a href="#system"><i>01</i><span data-i18n="nav.system">{t('nav.system')}</span></a>
+        <a href="#programmes"><i>02</i><span data-i18n="ft.prices">{t('ft.prices')}</span></a>
+        <a href="#coaches"><i>03</i><span data-i18n="ft.coaches">{t('ft.coaches')}</span></a>
+        <a href="#sessions"><i>04</i><span data-i18n="ft.sessions">{t('ft.sessions')}</span></a>
+        <a href="#community"><i>05</i><span data-i18n="nav.community">{t('nav.community')}</span></a>
+        <a href={u('/gear')} class="gear"><i>06</i><span data-i18n="menu.gear">{t('menu.gear')}</span><em data-i18n="menu.soon">{t('menu.soon')}</em></a>
+        <a href={u('/track-friday')}><i>07</i><span data-i18n="menu.track">{t('menu.track')}</span></a>
+        <a href="#faq"><i>08</i><span data-i18n="nav.faq">{t('nav.faq')}</span></a>
+      </nav>
+      <div class="m-side">
+        <div class="m-block"><h4 data-i18n="menu.galleries">{t('menu.galleries')}</h4><a href={u('/gallery/anniversary')} data-i18n="ft.anniv">{t('ft.anniv')}</a><a href={u('/gallery/gala')} data-i18n="ft.gala">{t('ft.gala')}</a></div>
+        <div class="m-block"><h4 data-i18n="menu.elite">{t('menu.elite')}</h4><a href={u('/start?tier=elite')} data-tier-link="elite">Alpha Elite →</a></div>
+        <div class="m-block"><h4 data-i18n="menu.contact">{t('menu.contact')}</h4><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp {site.phoneDisplay}</a><a href={`mailto:${site.email}`}>{site.email}</a><span>{site.location}</span></div>
+        <div class="m-block"><h4 data-i18n="menu.follow">{t('menu.follow')}</h4><a href={`https://www.instagram.com/${site.instagram}`} target="_blank" rel="noopener">Instagram</a><a href={`https://www.tiktok.com/@${site.tiktok}`} target="_blank" rel="noopener">TikTok</a></div>
+        <a class="btn gold" href={wa('Hi Alpha Coaching, I want to book my first session.')} target="_blank" rel="noopener"><span data-i18n="menu.book">{t('menu.book')}</span> →</a>
+      </div>
+    </div>
+  </div>
 
   <section class="hero">
     <div class="media">
@@ -351,6 +400,38 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   fetch('https://open.er-api.com/v6/latest/RWF').then(r => r.json()).then(j => { if (j && j.rates) { for (const k of Object.keys(FALLBACK)) if (j.rates[k]) rates[k] = j.rates[k]; paint(); } }).catch(() => {});
   paint();
 
+
+
+  /* ---------- menu ---------- */
+  const menu = document.getElementById('menu'), burger = document.getElementById('burger');
+  let mOpen = false;
+  function setMenu(open) {
+    mOpen = open; burger.classList.toggle('x', open); burger.setAttribute('aria-expanded', String(open));
+    const lbl = burger.querySelector('b'); const d = { ...DICT.en, ...(DICT[langSel.value] || {}) }; lbl.textContent = open ? d['menu.close'] : d['menu.open'];
+    if (open) {
+      menu.hidden = false; document.body.classList.add('mlock'); nav.classList.add('solid');
+      requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('open')));
+      gsap.fromTo('.m-main a', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .7, stagger: .05, delay: .25, ease: 'expo.out' });
+      gsap.fromTo('.m-side', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .7, delay: .5, ease: 'expo.out' });
+    } else {
+      menu.classList.remove('open'); document.body.classList.remove('mlock');
+      setTimeout(() => { if (!mOpen) menu.hidden = true; }, 700);
+    }
+  }
+  burger.addEventListener('click', () => setMenu(!mOpen));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
+    if (a.dataset.tierLink) { e.preventDefault(); setMenu(false); setTimeout(() => document.querySelector(`.tier[data-tier="${a.dataset.tierLink}"]`)?.click(), 400); return; }
+    if (a.getAttribute('href').startsWith('#')) { e.preventDefault(); setMenu(false); const tgt = document.querySelector(a.getAttribute('href')); setTimeout(() => tgt?.scrollIntoView({ behavior: 'smooth' }), 450); }
+  }));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mOpen) setMenu(false); });
+
+  /* ---------- Start button nudges every few seconds ---------- */
+  const sb = document.getElementById('startBtn');
+  setInterval(() => {
+    if (mOpen || document.hidden) return;
+    gsap.timeline().to(sb, { y: -7, scale: 1.08, duration: .22, ease: 'power2.out' }).to(sb, { y: 0, scale: 1, duration: .6, ease: 'bounce.out' });
+    sb.classList.remove('nudge'); void sb.offsetWidth; sb.classList.add('nudge');
+  }, 5000);
 
   /* ---------- tier -> intake form slides up ---------- */
   const sheet = document.getElementById('sheet'), sheetF = document.getElementById('sheetF');
