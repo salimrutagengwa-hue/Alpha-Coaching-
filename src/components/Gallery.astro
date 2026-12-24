@@ -10,7 +10,7 @@ const items = Array.from({ length: count }, (_, i) => String(i + 1).padStart(2, 
 <div class="lb" id="lb" hidden><button class="lb-x" aria-label="Close">×</button><button class="lb-p" aria-label="Previous">←</button><img id="lbImg" alt="" /><button class="lb-n" aria-label="Next">→</button><span class="lb-c" id="lbC"></span></div>
 <style is:global>
   .masonry{columns:3 320px;column-gap:14px;padding:0 max(24px,6vw);max-width:1500px;margin:0 auto}
-  .tile{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:#111;cursor:zoom-in;break-inside:avoid;overflow:hidden}
+  .tile{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:#e5dfd2;border-radius:6px;cursor:zoom-in;break-inside:avoid;overflow:hidden}
   .tile img{width:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
   .tile:hover img{transform:scale(1.04)}
   .lb{position:fixed;inset:0;z-index:100;background:rgba(5,5,5,.96);display:grid;place-items:center}
