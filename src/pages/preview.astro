@@ -1,0 +1,212 @@
+---
+import '@fontsource-variable/bodoni-moda/index.css';
+import '@fontsource-variable/bodoni-moda/wght-italic.css';
+import '@fontsource-variable/inter-tight/index.css';
+import site from '../data/site.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => base + p;
+const wa = (m: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(m)}`;
+const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`/img/anniv/${k}-1200.jpg`)} 1200w, ${u(`/img/anniv/${k}-2400.jpg`)} 2400w` });
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<title>Alpha Coaching · Preview</title>
+<link rel="icon" type="image/png" href={u('/favicon.png')} />
+<style is:global>
+  :root{--ink:#0a0a0a;--paper:#f5f3ee;--gold:#e8b830;--grey:#8c8a85;--serif:'Bodoni Moda Variable','Bodoni Moda',Didot,serif;--sans:'Inter Tight Variable','Inter Tight',system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .bw{filter:grayscale(1) contrast(1.12) brightness(.92)}
+  /* nav */
+  .nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:22px max(24px,env(safe-area-inset-left)) 22px max(24px,env(safe-area-inset-right));transition:background .4s, padding .4s;mix-blend-mode:normal}
+  .nav.solid{background:rgba(10,10,10,.92);backdrop-filter:blur(10px);padding-top:14px;padding-bottom:14px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{height:38px;width:auto}
+  .brand span{font:600 17px var(--sans);letter-spacing:.01em}
+  .links{display:flex;gap:34px;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+  .links a{opacity:.85}.links a:hover{opacity:1}
+  .start{font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;background:var(--gold);color:#120d02;padding:14px 22px}
+  @media(max-width:900px){.links{display:none}.brand span{font-size:15px}.start{padding:12px 16px}}
+  /* hero */
+  .hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
+  .hero .media{position:absolute;inset:0;overflow:hidden}
+  .hero .media img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.12);will-change:transform}
+  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.15) 30%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.9) 100%)}
+  .hero .copy{position:absolute;z-index:2;left:max(24px,env(safe-area-inset-left));right:24px;bottom:clamp(40px,8vh,90px)}
+  .eyebrow{font:500 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+  .h1{font-family:var(--serif);font-weight:500;font-size:clamp(56px,9.6vw,168px);line-height:.92;letter-spacing:-.02em;margin:18px 0 0}
+  .h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+  .h1 .line > span{display:inline-block;transform:translateY(105%)}
+  .h1 em{font-style:italic;font-weight:400}
+  .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:28px;flex-wrap:wrap}
+  .hero .sub{max-width:420px;font:400 17px/1.5 var(--sans);opacity:.88}
+  .cta{display:inline-flex;align-items:center;gap:14px;font:600 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:6px}
+  .scroll{position:absolute;z-index:2;right:max(24px,env(safe-area-inset-right));top:50%;writing-mode:vertical-rl;font:500 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+  @media(max-width:700px){.scroll{display:none}}
+  /* manifesto */
+  .manifesto{padding:clamp(110px,16vw,220px) max(24px,6vw);max-width:1400px;margin:0 auto}
+  .manifesto p{font-family:var(--serif);font-size:clamp(32px,4.6vw,72px);line-height:1.08;letter-spacing:-.015em;margin:0}
+  .manifesto .w{opacity:.16;transition:none}
+  .manifesto em{font-style:italic}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2a2a2a;border-bottom:1px solid #2a2a2a}
+  .stat{padding:48px max(24px,3vw);border-right:1px solid #2a2a2a}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(64px,8vw,128px);line-height:1}
+  .stat span{font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+  @media(max-width:700px){.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid #2a2a2a}}
+  /* horizontal gallery */
+  .hz{height:300vh;position:relative}
+  .hz .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+  .hz .track{display:flex;gap:4vw;padding-left:max(24px,6vw);will-change:transform}
+  .hz .intro{flex:0 0 min(520px,80vw);align-self:center}
+  .hz .intro h2{font-family:var(--serif);font-weight:500;font-size:clamp(44px,5.4vw,88px);line-height:.98;margin:16px 0 0}
+  .hz .intro h2 em{font-style:italic}
+  .card{flex:0 0 auto;width:min(46vw,640px);}
+  .card .frame{overflow:hidden;aspect-ratio:4/5;clip-path:inset(100% 0 0 0)}
+  .card img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+  .card .cap{display:flex;justify-content:space-between;margin-top:16px;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+  .card .cap i{font-style:normal;color:var(--grey)}
+  @media(max-width:700px){.card{width:78vw}}
+  /* tiers */
+  .tiers{padding:clamp(100px,12vw,180px) max(24px,6vw);max-width:1400px;margin:0 auto}
+  .tiers h2{font-family:var(--serif);font-weight:500;font-size:clamp(44px,6vw,96px);line-height:.95;margin:16px 0 56px}
+  .tiers h2 em{font-style:italic}
+  .tier{display:grid;grid-template-columns:1.2fr 1fr auto;gap:24px;align-items:baseline;padding:34px 0;border-top:1px solid #2a2a2a;transition:padding .3s}
+  .tier:last-child{border-bottom:1px solid #2a2a2a}
+  .tier:hover{padding-left:12px}
+  .tier .n{font-family:var(--serif);font-size:clamp(30px,3.4vw,52px);font-weight:500}
+  .tier .n small{display:block;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-top:10px}
+  .tier .d{color:#bdbab3;font-size:16px;line-height:1.5}
+  .tier .p{font:500 clamp(22px,2vw,30px) var(--sans);white-space:nowrap}
+  .tier .p small{font-size:12px;color:var(--grey);letter-spacing:.12em;text-transform:uppercase;margin-left:6px}
+  .tier.elite .n{color:var(--gold)}
+  @media(max-width:800px){.tier{grid-template-columns:1fr;gap:10px}}
+  /* closing */
+  .close{position:relative;height:110svh;overflow:hidden;display:grid;place-items:center;text-align:center}
+  .close img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;object-position:50% 30%}
+  .close::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.55)}
+  .close .in{position:relative;z-index:2;padding:0 24px}
+  .close h2{font-family:var(--serif);font-weight:500;font-size:clamp(60px,10vw,180px);line-height:.9;margin:18px 0 36px}
+  .close h2 em{font-style:italic}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:32px max(24px,6vw);font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
+  .float{position:fixed;z-index:45;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translate(-50%,140%);transition:transform .5s cubic-bezier(.2,.8,.2,1);background:var(--gold);color:#120d02;font:600 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:18px 30px;white-space:nowrap}
+  .float.on{transform:translate(-50%,0)}
+  .tag{position:fixed;z-index:50;top:90px;left:50%;transform:translateX(-50%);background:#fff;color:#000;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;opacity:.85}
+</style>
+</head>
+<body>
+  <div class="tag">Design preview</div>
+  <header class="nav" id="nav">
+    <a class="brand" href={u('/preview')}><img src={u('/img/logo.png')} alt="" /><span>Alpha Coaching System</span></a>
+    <nav class="links"><a href="#programmes">Programmes</a><a href="#community">Community</a><a href={u('/track-friday')}>Track Friday</a><a href={u('/apply')}>Elite</a></nav>
+    <a class="start" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener">Start</a>
+  </header>
+
+  <section class="hero">
+    <div class="media"><img class="bw" id="heroImg" {...img('celebrate')} sizes="100vw" alt="Alpha Coaching athletes celebrating at the 1-year CrossFit anniversary" fetchpriority="high" /></div>
+    <div class="scroll">Scroll</div>
+    <div class="copy">
+      <div class="eyebrow reveal-fade">Personal coaching · Kigali</div>
+      <h1 class="h1"><span class="line"><span>Stop restarting.</span></span><span class="line"><span><em>Start the system.</em></span></span></h1>
+      <div class="row reveal-fade">
+        <p class="sub">Coached training, a nutrition plan and a progress report every month. One system that keeps you going.</p>
+        <a class="cta" href="#programmes">See programmes <span>→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <p id="manifesto">We don't sell workouts. Social media has those. We sell <em>the system</em> that keeps you on one: every rep coached, every lift logged, every month measured.</p>
+  </section>
+
+  <section class="stats">
+    {site.stats.map(s => <div class="stat"><b class="count" data-to={s.value.replace('+','')} data-suffix={s.value.includes('+') ? '+' : ''}>0</b><span>{s.label}{s.suffix ? ` · ${s.suffix}` : ''}</span></div>)}
+  </section>
+
+  <section class="hz" id="community">
+    <div class="pin">
+      <div class="track" id="track">
+        <div class="intro"><div class="eyebrow">The community</div><h2>Results we <em>celebrate</em> together.</h2></div>
+        {[['flex','Anniversary','2026'],['awards','Athletes of the year',''],['team','The team',''],['coach','Coached properly',''],['cake','One year of CrossFit','']].map(([k,a,b]) => (
+          <figure class="card" style="margin:0"><div class="frame"><img class="bw" {...img(k)} sizes="(max-width:700px) 78vw, 46vw" alt="" loading="lazy" /></div><figcaption class="cap"><span>{a}</span><i>{b}</i></figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tiers" id="programmes">
+    <div class="eyebrow">Programmes & prices</div>
+    <h2>Choose how close <em>we coach you.</em></h2>
+    {site.tiers.map(t => (
+      <a class={`tier ${t.featured ? 'elite' : ''}`} href={t.href ? u(t.href) : wa(t.msg)} target={t.href ? undefined : '_blank'} rel="noopener">
+        <div class="n">{t.name}<small>{t.tag}</small></div>
+        <div class="d">{t.pitch}</div>
+        <div class="p">{t.price}<small>RWF / mo</small></div>
+      </a>
+    ))}
+  </section>
+
+  <section class="close">
+    <img class="bw" id="closeImg" {...img('team')} sizes="100vw" alt="" loading="lazy" />
+    <div class="in">
+      <div class="eyebrow">Kigali · since 2024</div>
+      <h2>Your turn<br/><em>starts now.</em></h2>
+      <a class="cta" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener">Message us on WhatsApp →</a>
+    </div>
+  </section>
+  <footer class="foot"><span>© Alpha Coaching</span><span>{site.phoneDisplay}</span><span>@{site.instagram}</span></footer>
+  <a class="float" id="float" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener">Start on WhatsApp</a>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import Lenis from 'lenis';
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    const lenis = new Lenis({ lerp: 0.085 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  }
+  // hero intro
+  gsap.to('#heroImg', { scale: 1, duration: 2.8, ease: 'power3.out' });
+  gsap.to('.h1 .line > span', { y: 0, duration: 1.3, ease: 'power4.out', stagger: 0.14, delay: 0.25 });
+  gsap.from('.reveal-fade', { opacity: 0, y: 20, duration: 1, delay: 0.9, stagger: 0.15 });
+  gsap.to('#heroImg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // nav + floating CTA
+  const nav = document.getElementById('nav'), fl = document.getElementById('float');
+  ScrollTrigger.create({ start: 80, onUpdate: s => nav.classList.toggle('solid', s.scroll() > 80) });
+  ScrollTrigger.create({ trigger: '.manifesto', start: 'top 60%', endTrigger: '.close', end: 'top 80%', onToggle: s => fl.classList.toggle('on', s.isActive) });
+  // manifesto word-by-word
+  const m = document.getElementById('manifesto');
+  m.innerHTML = m.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter(Boolean).map(w => /^\s+$/.test(w) ? w : `<span class="w">${w}</span>`).join('');
+  gsap.to('#manifesto .w', { opacity: 1, stagger: 0.08, ease: 'none', scrollTrigger: { trigger: '#manifesto', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  // counters
+  document.querySelectorAll('.count').forEach(el => {
+    const to = +el.dataset.to, o = { v: 0 };
+    gsap.to(o, { v: to, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%' }, onUpdate: () => el.textContent = Math.round(o.v) + el.dataset.suffix });
+  });
+  // horizontal gallery
+  const track = document.getElementById('track');
+  const dist = () => track.scrollWidth - innerWidth + 48;
+  gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.hz', start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
+  document.querySelectorAll('.card').forEach((c, i) => {
+    gsap.to(c.querySelector('.frame'), { clipPath: 'inset(0% 0 0 0)', duration: 1.2, ease: 'power3.inOut', delay: i * 0.08, scrollTrigger: { trigger: '.hz', start: 'top 70%' } });
+    gsap.to(c.querySelector('img'), { scale: 1, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: '.hz', start: 'top 70%' } });
+  });
+  // tiers
+  gsap.from('.tier', { opacity: 0, y: 40, duration: 0.9, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.tiers', start: 'top 70%' } });
+  // closing parallax
+  gsap.fromTo('#closeImg', { yPercent: -12 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.close', start: 'top bottom', end: 'bottom top', scrub: true } });
+</script>
+</body>
+</html>
