@@ -126,6 +126,9 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   .ba-img img{width:100%;height:100%;object-fit:cover}
   .ba-img span{position:absolute;left:10px;top:10px;font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;background:rgba(0,0,0,.65);color:#fff;padding:7px 10px;border-radius:20px}
   .ba-img.after span{background:var(--gold);color:#120d02}
+  .ba figcaption{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+  .ba .kg{font-family:var(--display);font-weight:800;font-stretch:115%;font-size:clamp(40px,4vw,60px);letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .ba figcaption span{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
   @media(max-width:900px){.results{grid-template-columns:1fr;gap:22px}}
   .cc .creds{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
   .cc .creds li{font:600 13px var(--sans);padding:9px 14px;border:1px solid var(--line);border-radius:30px;color:var(--muted)}
@@ -299,12 +302,13 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     <div class="eyebrow" data-i18n="res.eyebrow">{t('res.eyebrow')}</div>
     <h2 class="sec-h rv" data-i18n="res.h" set:html={t('res.h')} />
     <p class="lede" data-i18n="res.p">{t('res.p')}</p>
-    <div class="results">{[1,2,3].map(n => (
+    <div class="results">{[[1,'Lydie',95,75],[2,'Doreen',84,75],[3,'Salvatore',102,92]].map(([n,name,a,b]) => (
       <figure class="ba">
         <div class="ba-pair">
           <div class="ba-img"><img src={u(`/img/results/r${n}-before.jpg`)} alt="Before" loading="lazy" /><span data-i18n="res.before">{t('res.before')}</span></div>
           <div class="ba-img after"><img src={u(`/img/results/r${n}-after.jpg`)} alt="After" loading="lazy" /><span data-i18n="res.after">{t('res.after')}</span></div>
         </div>
+        <figcaption><b class="kg" data-to={Number(a)-Number(b)}>−{Number(a)-Number(b)} kg</b><span>{name} · {a} → {b} kg</span></figcaption>
       </figure>))}
     </div>
   </div></section>
@@ -509,6 +513,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     tl.from(b.querySelector('.ba-img:not(.after)'), { xPercent: -40, opacity: 0, duration: 1, ease: 'expo.out', delay: (i % 3) * 0.1 })
       .from(b.querySelector('.ba-img.after'), { xPercent: 40, opacity: 0, duration: 1, ease: 'expo.out' }, '<0.15');
   });
+  document.querySelectorAll('.ba .kg').forEach(el => { const o = { v: 0 }; gsap.to(o, { v: +el.dataset.to, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' }, onUpdate: () => el.textContent = '−' + Math.round(o.v) + ' kg' }); });
   // session clips: open from the centre, play when visible
   if (innerWidth > 800) document.querySelectorAll('.clip').forEach((c, i) => {
     gsap.to(c, { clipPath: 'inset(0% 0% 0% 0% round 16px)', duration: 1.3, ease: 'expo.out', delay: (i % 4) * 0.08, scrollTrigger: { trigger: c, start: 'top 90%' } });
