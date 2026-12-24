@@ -118,6 +118,18 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   .pillar p{line-height:1.55;margin:0;opacity:.88}
   @media(max-width:900px){.pillars{grid-template-columns:1fr 1fr}}
   @media(max-width:560px){.pillars{grid-template-columns:1fr}.pillar h3{margin-top:22px}}
+  .s-wine{--bg:#5b1235;--accent:#ffd34d}
+  .results{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+  .ba{margin:0}
+  .ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-radius:18px;overflow:hidden}
+  .ba-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#2a0718}
+  .ba-img img{width:100%;height:100%;object-fit:cover}
+  .ba-img span{position:absolute;left:10px;top:10px;font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;background:rgba(0,0,0,.65);color:#fff;padding:7px 10px;border-radius:20px}
+  .ba-img.after span{background:var(--gold);color:#120d02}
+  @media(max-width:900px){.results{grid-template-columns:1fr;gap:22px}}
+  .cc .creds{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .cc .creds li{font:600 13px var(--sans);padding:9px 14px;border:1px solid var(--line);border-radius:30px;color:var(--muted)}
+  .cc .cred{display:block;font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-top:10px}
   /* proof */
   .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-top:56px}
   .tcard{position:relative;cursor:pointer;margin:0}
@@ -153,7 +165,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   /* coaches */
   .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:56px}
   .cc .ph{overflow:hidden;aspect-ratio:4/5;border-radius:18px;background:#0b1d55}
-  .cc .ph img{width:100%;height:115%;object-fit:cover;object-position:50% 20%}
+  .cc .ph img{width:100%;height:115%;object-fit:cover;object-position:50% 25%}
   .cc .ph-empty{display:grid;place-items:center;align-content:center;gap:18px;background:linear-gradient(140deg,#1740d1,#2a0f57)}
   .cc .ph-empty img{width:34%;height:auto;object-fit:contain}
   .cc .ph-empty small{font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7)}
@@ -283,6 +295,20 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     </div>
   </div></section>
 
+  <section class="s s-wine" id="results"><div class="wrap">
+    <div class="eyebrow" data-i18n="res.eyebrow">{t('res.eyebrow')}</div>
+    <h2 class="sec-h rv" data-i18n="res.h" set:html={t('res.h')} />
+    <p class="lede" data-i18n="res.p">{t('res.p')}</p>
+    <div class="results">{[1,2,3].map(n => (
+      <figure class="ba">
+        <div class="ba-pair">
+          <div class="ba-img"><img src={u(`/img/results/r${n}-before.jpg`)} alt="Before" loading="lazy" /><span data-i18n="res.before">{t('res.before')}</span></div>
+          <div class="ba-img after"><img src={u(`/img/results/r${n}-after.jpg`)} alt="After" loading="lazy" /><span data-i18n="res.after">{t('res.after')}</span></div>
+        </div>
+      </figure>))}
+    </div>
+  </div></section>
+
   <section class="s s-purple" id="sessions"><div class="wrap">
     <div class="eyebrow" data-i18n="sess.eyebrow">{t('sess.eyebrow')}</div>
     <h2 class="sec-h rv" data-i18n="sess.h" set:html={t('sess.h')} />
@@ -306,7 +332,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     <h2 class="sec-h rv" data-i18n="co.h" set:html={t('co.h')} />
     <p class="lede" data-i18n="co.p">{t('co.p')}</p>
     <div class="cgrid">
-      <article class="cc"><div class="ph"><img id="coachImg" {...g('coach')} sizes="(max-width:800px) 100vw, 45vw" alt="Coach Alpha" loading="lazy" /></div><div class="meta"><h3>Coach Alpha</h3><span data-i18n="co.a.role">{t('co.a.role')}</span></div><p data-i18n="co.a.p">{t('co.a.p')}</p></article>
+      <article class="cc"><div class="ph"><img id="coachImg" {...g('coach2')} sizes="(max-width:800px) 100vw, 45vw" alt="Coach Alpha" loading="lazy" /></div><div class="meta"><h3>Coach Alpha</h3><span data-i18n="co.a.role">{t('co.a.role')}</span></div><span class="cred" data-i18n="co.a.cred">{t('co.a.cred')}</span><p data-i18n="co.a.p">{t('co.a.p')}</p><ul class="creds"><li data-i18n="co.a.s1">{t('co.a.s1')}</li><li data-i18n="co.a.s2">{t('co.a.s2')}</li><li data-i18n="co.a.s3">{t('co.a.s3')}</li></ul></article>
       <article class="cc"><div class="ph ph-empty"><img src={u('/img/logo.png')} alt="" /><small data-i18n="co.m.photo">{t('co.m.photo')}</small></div><div class="meta"><h3>Coach Marc</h3><span data-i18n="co.m.role">{t('co.m.role')}</span></div><p data-i18n="co.m.p">{t('co.m.p')}</p></article>
     </div>
   </div></section>
@@ -477,6 +503,12 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     const v = card.querySelector('video');
     if (v.paused) { tv.forEach(o => { if (o !== v) { o.pause(); o.closest('.tcard').classList.remove('on'); } }); v.muted = false; v.play(); card.classList.add('on'); } else { v.pause(); card.classList.remove('on'); }
   }));
+  // results: before slides in from left, after from right
+  document.querySelectorAll('.ba').forEach((b, i) => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: b, start: 'top 85%' } });
+    tl.from(b.querySelector('.ba-img:not(.after)'), { xPercent: -40, opacity: 0, duration: 1, ease: 'expo.out', delay: (i % 3) * 0.1 })
+      .from(b.querySelector('.ba-img.after'), { xPercent: 40, opacity: 0, duration: 1, ease: 'expo.out' }, '<0.15');
+  });
   // session clips: open from the centre, play when visible
   if (innerWidth > 800) document.querySelectorAll('.clip').forEach((c, i) => {
     gsap.to(c, { clipPath: 'inset(0% 0% 0% 0% round 16px)', duration: 1.3, ease: 'expo.out', delay: (i % 4) * 0.08, scrollTrigger: { trigger: c, start: 'top 90%' } });

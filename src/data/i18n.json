@@ -118,7 +118,16 @@
   "gear.eyebrow": "The Alpha Coaching shop",
   "gear.h": "Alpha Gear. <em>Coming soon.</em>",
   "gear.p": "Training wear and gear from the Alpha Coaching System, made for the way we train. Be the first to know when it drops.",
-  "gear.cta": "Tell me when it drops"
+  "gear.cta": "Tell me when it drops",
+  "res.eyebrow": "Results",
+  "res.h": "Same people. <em>New standard.</em>",
+  "res.p": "Real Alpha Coaching clients. No filters, no models.",
+  "res.before": "Before",
+  "res.after": "After",
+  "co.a.cred": "Head Coach, Kacale Wellness Hub",
+  "co.a.s1": "Strength & fat-loss programming",
+  "co.a.s2": "CrossFit & functional conditioning",
+  "co.a.s3": "Prenatal, postpartum & injury modification"
  },
  "fr": {
   "nav.system": "Le système",
@@ -239,7 +248,16 @@
   "gear.eyebrow": "La boutique Alpha Coaching",
   "gear.h": "Alpha Gear. <em>Bientôt disponible.</em>",
   "gear.p": "Des tenues et équipements d'entraînement de l'Alpha Coaching System, pensés pour notre façon de nous entraîner. Soyez les premiers informés de la sortie.",
-  "gear.cta": "Prévenez-moi à la sortie"
+  "gear.cta": "Prévenez-moi à la sortie",
+  "res.eyebrow": "Résultats",
+  "res.h": "Les mêmes personnes. <em>Un nouveau niveau.</em>",
+  "res.p": "De vrais clients Alpha Coaching. Sans filtres, sans mannequins.",
+  "res.before": "Avant",
+  "res.after": "Après",
+  "co.a.cred": "Head Coach, Kacale Wellness Hub",
+  "co.a.s1": "Programmation force & perte de graisse",
+  "co.a.s2": "CrossFit & conditionnement fonctionnel",
+  "co.a.s3": "Adaptation prénatale, post-partum & blessures"
  },
  "rw": {}
 }
