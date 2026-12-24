@@ -6,6 +6,13 @@ import site from '../data/site.json';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => base + p;
 const wa = (m: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(m)}`;
+const g = (k: string) => ({ src: u(`/img/gala/${k}-2000.jpg`), srcset: `${u(`/img/gala/${k}-1000.jpg`)} 1000w, ${u(`/img/gala/${k}-2000.jpg`)} 2000w` });
+const faq = [
+  ['Is the gym membership included?', `No. The gym membership (${site.gymMembership} RWF / month) is paid to the gym. Our prices are for coaching.`],
+  ['I have never trained before. Can I start?', 'Yes. Every level is coached, and form is corrected on every rep. We start where you are.'],
+  ['Can I train while pregnant or after birth?', 'Yes. Training adapts to your stage and always starts with a conversation.'],
+  ['How do I start?', 'Message us on WhatsApp. We answer, agree your goal and book your first session.']
+];
 const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`/img/anniv/${k}-1200.jpg`)} 1200w, ${u(`/img/anniv/${k}-2400.jpg`)} 2400w` });
 ---
 <!doctype html>
@@ -51,6 +58,53 @@ const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`
   .cta{display:inline-flex;align-items:center;gap:14px;font:600 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:6px}
   .scroll{position:absolute;z-index:2;right:max(24px,env(safe-area-inset-right));top:50%;writing-mode:vertical-rl;font:500 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;opacity:.7}
   @media(max-width:700px){.scroll{display:none}}
+  .vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .vid.tall{display:none}
+  @media(max-width:700px){.vid.wide{display:none}.vid.tall{display:block}}
+  /* proof */
+  .proof{padding:clamp(100px,12vw,170px) max(24px,6vw);max-width:1400px;margin:0 auto}
+  .sec-h{font-family:var(--serif);font-weight:500;font-size:clamp(44px,6vw,96px);line-height:.95;margin:16px 0 0}
+  .sec-h em{font-style:italic}
+  .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-top:64px}
+  .tcard{position:relative;cursor:pointer}
+  .tcard .frame{position:relative;aspect-ratio:9/16;max-height:78vh;overflow:hidden;background:#111}
+  .tcard video{width:100%;height:100%;object-fit:cover}
+  .tcard .play{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:center;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.8));font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+  .tcard .play i{font-style:normal;width:52px;height:52px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:16px;letter-spacing:0}
+  .tcard.on .play{opacity:0;transition:opacity .4s}
+  .tcard blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.2vw,32px);line-height:1.2;margin:22px 0 6px}
+  .tcard cite{font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--grey);font-style:normal}
+  @media(max-width:700px){.tgrid{grid-template-columns:1fr;gap:56px}}
+  /* steps */
+  .steps{padding:0 max(24px,6vw) clamp(100px,12vw,170px);max-width:1400px;margin:0 auto}
+  .sgrid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid #2a2a2a}
+  .step{padding:40px 3vw 0 0;border-right:1px solid #2a2a2a;padding-right:3vw}
+  .step + .step{padding-left:3vw}
+  .step:last-child{border-right:0}
+  .step b{font-family:var(--serif);font-weight:500;font-size:72px;line-height:1;color:var(--gold)}
+  .step h3{font:600 22px var(--sans);margin:18px 0 10px}
+  .step p{color:#bdbab3;line-height:1.55;margin:0}
+  @media(max-width:800px){.sgrid{grid-template-columns:1fr}.step,.step+.step{border-right:0;padding:32px 0;border-bottom:1px solid #2a2a2a}}
+  /* coach */
+  .coach{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:center;padding:clamp(60px,8vw,120px) max(24px,6vw);max-width:1400px;margin:0 auto}
+  .coach .ph{position:relative;overflow:hidden;aspect-ratio:3/4.4}
+  .coach .ph img{width:100%;height:118%;object-fit:cover;object-position:50% 20%}
+  .coach p{color:#cfccc5;font-size:18px;line-height:1.6;margin:22px 0 0;max-width:52ch}
+  .coach ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:0;border-top:1px solid #2a2a2a}
+  .coach li{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #2a2a2a;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+  .coach li span{color:var(--grey)}
+  .coach .pod{margin-top:34px;display:flex;gap:18px;align-items:center}
+  .coach .pod img{width:150px;aspect-ratio:16/10;object-fit:cover}
+  .coach .pod small{font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--grey);line-height:1.6}
+  @media(max-width:800px){.coach{grid-template-columns:1fr}}
+  /* faq */
+  .faq{padding:0 max(24px,6vw) clamp(100px,12vw,160px);max-width:1000px;margin:0 auto}
+  .faq details{border-top:1px solid #2a2a2a;padding:26px 0}
+  .faq details:last-child{border-bottom:1px solid #2a2a2a}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:var(--serif);font-size:clamp(22px,2.4vw,32px)}
+  .faq summary::after{content:'+';font-family:var(--sans);color:var(--gold)}
+  .faq details[open] summary::after{content:'–'}
+  .faq p{color:#bdbab3;margin:14px 0 0;font-size:17px;line-height:1.6}
   /* manifesto */
   .manifesto{padding:clamp(110px,16vw,220px) max(24px,6vw);max-width:1400px;margin:0 auto}
   .manifesto p{font-family:var(--serif);font-size:clamp(32px,4.6vw,72px);line-height:1.08;letter-spacing:-.015em;margin:0}
@@ -107,19 +161,22 @@ const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`
   <div class="tag">Design preview</div>
   <header class="nav" id="nav">
     <a class="brand" href={u('/preview')}><img src={u('/img/logo.png')} alt="" /><span>Alpha Coaching System</span></a>
-    <nav class="links"><a href="#programmes">Programmes</a><a href="#community">Community</a><a href={u('/track-friday')}>Track Friday</a><a href={u('/apply')}>Elite</a></nav>
+    <nav class="links"><a href="#programmes">Programmes</a><a href="#coach">Coach</a><a href="#community">Community</a><a href={u('/track-friday')}>Track Friday</a><a href={u('/apply')}>Elite</a></nav>
     <a class="start" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener">Start</a>
   </header>
 
   <section class="hero">
-    <div class="media"><img class="bw" id="heroImg" {...img('celebrate')} sizes="100vw" alt="Alpha Coaching athletes celebrating at the 1-year CrossFit anniversary" fetchpriority="high" /></div>
+    <div class="media">
+      <video class="vid wide" id="heroImg" autoplay muted loop playsinline preload="auto" poster={u('/media/hero-wide.jpg')}><source src={u('/media/hero-wide.mp4')} type="video/mp4" /></video>
+      <video class="vid tall" autoplay muted loop playsinline preload="auto" poster={u('/media/hero-tall.jpg')}><source src={u('/media/hero-tall.mp4')} type="video/mp4" /></video>
+    </div>
     <div class="scroll">Scroll</div>
     <div class="copy">
-      <div class="eyebrow reveal-fade">Personal coaching · Kigali</div>
+      <div class="eyebrow reveal-fade">Personal coaching & CrossFit · Kigali</div>
       <h1 class="h1"><span class="line"><span>Stop restarting.</span></span><span class="line"><span><em>Start the system.</em></span></span></h1>
       <div class="row reveal-fade">
         <p class="sub">Coached training, a nutrition plan and a progress report every month. One system that keeps you going.</p>
-        <a class="cta" href="#programmes">See programmes <span>→</span></a>
+        <div style="display:flex;gap:28px;flex-wrap:wrap"><a class="cta" style="color:var(--gold)" href={wa("Hi Alpha Coaching, I want to book my first session.")} target="_blank" rel="noopener">Book your first session <span>→</span></a><a class="cta" href="#programmes">See programmes <span>→</span></a></div>
       </div>
     </div>
   </section>
@@ -128,16 +185,45 @@ const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`
     <p id="manifesto">We don't sell workouts. Social media has those. We sell <em>the system</em> that keeps you on one: every rep coached, every lift logged, every month measured.</p>
   </section>
 
+  <section class="proof">
+    <div class="eyebrow">Proof</div>
+    <h2 class="sec-h">Don't take our word.<br/><em>Hear it from them.</em></h2>
+    <div class="tgrid">
+      <figure class="tcard" style="margin:0" data-v="tl"><div class="frame"><video id="tl" playsinline preload="none" poster={u('/media/t-lydie.jpg')}><source src={u('/media/t-lydie.mp4')} type="video/mp4" /></video><div class="play"><span>Watch Lydie's story</span><i>▶</i></div></div><blockquote>Before training here, what was your biggest struggle?</blockquote><cite>Lydie · Alpha Coaching client</cite></figure>
+      <figure class="tcard" style="margin:0" data-v="ti"><div class="frame"><video id="ti" playsinline preload="none" poster={u('/media/t-ingwe.jpg')}><source src={u('/media/t-ingwe.mp4')} type="video/mp4" /></video><div class="play"><span>Watch the story</span><i>▶</i></div></div><blockquote>What changed once you started?</blockquote><cite>Alpha Coaching client</cite></figure>
+    </div>
+  </section>
   <section class="stats">
     {site.stats.map(s => <div class="stat"><b class="count" data-to={s.value.replace('+','')} data-suffix={s.value.includes('+') ? '+' : ''}>0</b><span>{s.label}{s.suffix ? ` · ${s.suffix}` : ''}</span></div>)}
   </section>
+  <section class="steps" style="padding-top:clamp(100px,12vw,170px)">
+    <div class="eyebrow">How the system works</div>
+    <h2 class="sec-h">Three steps. <em>Every month.</em></h2>
+    <div class="sgrid">
+      <div class="step"><b>01</b><h3>We assess you</h3><p>Your goal, your body, your history and your schedule. Your programme is built from that, not copied from the internet.</p></div>
+      <div class="step"><b>02</b><h3>We coach you</h3><p>4 coached days a week, form corrected on every rep, and nutrition support at every level.</p></div>
+      <div class="step"><b>03</b><h3>We measure you</h3><p>Every lift is logged in Alpha OS. Each month you get a report showing what moved, and what comes next.</p></div>
+    </div>
+  </section>
+
+  <section class="coach" id="coach">
+    <div class="ph"><img id="coachImg" {...g('coach')} sizes="(max-width:800px) 100vw, 40vw" alt="Coach Alpha, head coach of Alpha Coaching" loading="lazy" /></div>
+    <div>
+      <div class="eyebrow">The coach</div>
+      <h2 class="sec-h">Led by <em>Coach Alpha.</em></h2>
+      <p>Alpha Coaching is led by Coach Alpha, a science-based strength and CrossFit coach in Kigali. In two years he has coached 65 clients, from complete beginners to athletes, including women through pregnancy and after birth. Today he leads a growing team of coaches trained in the same system.</p>
+      <ul><li>Clients coached<span>65</span></li><li>Transformations<span>35+</span></li><li>Specialities<span>Strength · CrossFit · Pre & postnatal</span></li></ul>
+      <div class="pod"><img src={u('/img/podcast.jpg')} alt="" loading="lazy" /><small>Host of<br/>Alpha Community Conversations</small></div>
+    </div>
+  </section>
+
 
   <section class="hz" id="community">
     <div class="pin">
       <div class="track" id="track">
-        <div class="intro"><div class="eyebrow">The community</div><h2>Results we <em>celebrate</em> together.</h2></div>
-        {[['flex','Anniversary','2026'],['awards','Athletes of the year',''],['team','The team',''],['coach','Coached properly',''],['cake','One year of CrossFit','']].map(([k,a,b]) => (
-          <figure class="card" style="margin:0"><div class="frame"><img class="bw" {...img(k)} sizes="(max-width:700px) 78vw, 46vw" alt="" loading="lazy" /></div><figcaption class="cap"><span>{a}</span><i>{b}</i></figcaption></figure>
+        <div class="intro"><div class="eyebrow">The community</div><h2>More than training. <em>A community.</em></h2></div>
+        {[['community','One year of CrossFit','2026'],['gala-group','Alpha Gala','Chapter I'],['flex','Athletes of the year',''],['gala-white','Dress code: all white',''],['awards','Awards night',''],['gala-table','The gala','']].map(([k,a,b]) => (
+          <figure class="card" style="margin:0"><div class="frame"><img class="bw" {...(k.startsWith('gala')||k==='community' ? g(k) : img(k))} sizes="(max-width:700px) 78vw, 46vw" alt="" loading="lazy" /></div><figcaption class="cap"><span>{a}</span><i>{b}</i></figcaption></figure>
         ))}
       </div>
     </div>
@@ -155,16 +241,21 @@ const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`
     ))}
   </section>
 
+  <section class="faq">
+    <div class="eyebrow" style="margin-bottom:28px">Questions</div>
+    {faq.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  </section>
+
   <section class="close">
-    <img class="bw" id="closeImg" {...img('team')} sizes="100vw" alt="" loading="lazy" />
+    <img class="bw" id="closeImg" {...g('gala-group')} sizes="100vw" alt="" loading="lazy" />
     <div class="in">
       <div class="eyebrow">Kigali · since 2024</div>
       <h2>Your turn<br/><em>starts now.</em></h2>
-      <a class="cta" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener">Message us on WhatsApp →</a>
+      <a class="cta" style="color:var(--gold)" href={wa('Hi Alpha Coaching, I want to book my first session.')} target="_blank" rel="noopener">Book your first session →</a>
     </div>
   </section>
   <footer class="foot"><span>© Alpha Coaching</span><span>{site.phoneDisplay}</span><span>@{site.instagram}</span></footer>
-  <a class="float" id="float" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener">Start on WhatsApp</a>
+  <a class="float" id="float" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener">Book your first session</a>
 
 <script>
   import { gsap } from 'gsap';
@@ -178,14 +269,14 @@ const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`
     gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
   }
   // hero intro
-  gsap.to('#heroImg', { scale: 1, duration: 2.8, ease: 'power3.out' });
+  gsap.fromTo('.hero .media', { scale: 1.08 }, { scale: 1, duration: 2.8, ease: 'power3.out' });
   gsap.to('.h1 .line > span', { y: 0, duration: 1.3, ease: 'power4.out', stagger: 0.14, delay: 0.25 });
   gsap.from('.reveal-fade', { opacity: 0, y: 20, duration: 1, delay: 0.9, stagger: 0.15 });
-  gsap.to('#heroImg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero .media', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   // nav + floating CTA
   const nav = document.getElementById('nav'), fl = document.getElementById('float');
   ScrollTrigger.create({ start: 80, onUpdate: s => nav.classList.toggle('solid', s.scroll() > 80) });
-  ScrollTrigger.create({ trigger: '.manifesto', start: 'top 60%', endTrigger: '.close', end: 'top 80%', onToggle: s => fl.classList.toggle('on', s.isActive) });
+  ScrollTrigger.create({ trigger: '.proof', start: 'top 60%', endTrigger: '.close', end: 'top 80%', onToggle: s => fl.classList.toggle('on', s.isActive) });
   // manifesto word-by-word
   const m = document.getElementById('manifesto');
   m.innerHTML = m.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter(Boolean).map(w => /^\s+$/.test(w) ? w : `<span class="w">${w}</span>`).join('');
@@ -203,6 +294,16 @@ const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`
     gsap.to(c.querySelector('.frame'), { clipPath: 'inset(0% 0 0 0)', duration: 1.2, ease: 'power3.inOut', delay: i * 0.08, scrollTrigger: { trigger: '.hz', start: 'top 70%' } });
     gsap.to(c.querySelector('img'), { scale: 1, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: '.hz', start: 'top 70%' } });
   });
+  // testimonials: tap to play with sound, one at a time
+  const vids = [...document.querySelectorAll('.tcard video')];
+  document.querySelectorAll('.tcard').forEach(card => card.addEventListener('click', () => {
+    const v = card.querySelector('video');
+    if (v.paused) { vids.forEach(o => { if (o !== v) { o.pause(); o.closest('.tcard').classList.remove('on'); } }); v.muted = false; v.play(); card.classList.add('on'); }
+    else { v.pause(); card.classList.remove('on'); }
+  }));
+  gsap.from('.tcard', { opacity: 0, y: 60, duration: 1.1, stagger: 0.15, ease: 'power3.out', scrollTrigger: { trigger: '.proof', start: 'top 70%' } });
+  gsap.from('.step', { opacity: 0, y: 40, duration: 1, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.steps', start: 'top 70%' } });
+  gsap.fromTo('#coachImg', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.coach', start: 'top bottom', end: 'bottom top', scrub: true } });
   // tiers
   gsap.from('.tier', { opacity: 0, y: 40, duration: 0.9, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.tiers', start: 'top 70%' } });
   // closing parallax
