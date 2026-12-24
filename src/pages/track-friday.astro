@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const tf = site.trackFriday;
+const wa = (msg: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
+---
+<Base title="Alpha Track Friday · Outdoor training at Nyarutarama Track" description="Twice a month, Alpha Coaching trains together outdoors at Nyarutarama Track, 6:00 PM. Test Friday and Challenge Friday dates for 2027." path="/track-friday">
+<style>
+  .hero{padding:clamp(56px,8vw,100px) 0 40px}
+  .hero h1{font-size:clamp(56px,10vw,132px);font-weight:900;font-variation-settings:"wdth" 120;line-height:.88}
+  .hero h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold);font-variation-settings:normal}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+  .fact{background:#164a2e;border-radius:22px;padding:22px 24px;color:#eaf6ee}
+  .fact b{display:block;font:900 30px/1.1 var(--display);margin-top:6px}
+  .fact span{font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .kind{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--ink2)}
+  .kind h3{font-size:32px}
+  .kind p{color:#d9d5cb;margin-top:10px}
+  table{width:100%;border-collapse:collapse;margin-top:28px;font-size:18px}
+  th,td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--line)}
+  th{font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  td b{font:800 22px var(--display)}
+  @media (max-width:760px){.facts,.two{grid-template-columns:1fr}}
+</style>
+<div class="wrap hero">
+  <p class="kicker">New in 2027 · for everyone who trains with us</p>
+  <h1 style="margin-top:18px">Alpha Track <em>Friday.</em></h1>
+  <p class="lead" style="margin-top:22px">Twice a month, our morning and evening teams train together outdoors. On these Fridays, the track session replaces your normal Friday session. Walk, jog or run. Every level is welcome.</p>
+  <div class="facts">
+    <div class="fact"><span>Time</span><b>{tf.time}</b></div>
+    <div class="fact"><span>Place</span><b>{tf.place}</b></div>
+    <div class="fact"><span>Meet</span><b>{tf.meet.replace('Meeting point ', '')}</b></div>
+  </div>
+</div>
+<section style="padding-top:20px">
+  <div class="wrap two">
+    <div class="kind reveal"><p class="kicker">1st Friday</p><h3 style="margin-top:10px">Test Friday</h3><p>We measure your fitness every month, so you can see your progress and beat your last result.</p></div>
+    <div class="kind reveal"><p class="kicker">3rd Friday</p><h3 style="margin-top:10px">Challenge Friday</h3><p>A new workout format every month, done together on the track. Hard, fun and scaled to every level.</p></div>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>2027 <span class="serif" style="color:var(--gold)">dates.</span></h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Month</th><th>Test Friday</th><th>Challenge Friday</th></tr></thead>
+        <tbody>{tf.dates.map(d => <tr><td>{d.m}</td><td><b>{d.test} {d.m}</b></td><td><b>{d.challenge} {d.m}</b></td></tr>)}</tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);margin-top:18px">If it rains, the session moves to the gym at the same time. We confirm in the group by 3 PM.</p>
+    <a class="btn btn-gold" style="margin-top:28px" href={wa('Hi Alpha Coaching, I want to join Alpha Track Friday.')} target="_blank" rel="noopener">Join us on WhatsApp →</a>
+  </div>
+</section>
+</Base>

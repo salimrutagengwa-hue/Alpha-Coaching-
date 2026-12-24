@@ -1,0 +1,288 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (p: string) => base + p;
+const wa = (msg: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
+const words = ['Strength', 'Conditioning', 'Nutrition', 'Monthly reports', 'Alpha 84', 'Track Friday', 'Kigali'];
+---
+<Base title="Alpha Coaching · Personal training & coaching in Kigali" description="Coached training, nutrition and a monthly progress report in Kigali. Personal training, semi-private and community coaching, plus pregnancy and postpartum training." path="/">
+<style>
+  .hero{padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,90px);position:relative;overflow:hidden}
+  .hero .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
+  .hero h1{font-size:clamp(64px,12vw,168px);font-weight:900;font-variation-settings:"wdth" 118;line-height:.86;letter-spacing:-.025em}
+  .hero h1 em{font-family:var(--serif);font-weight:500;font-style:italic;color:var(--gold);font-size:.78em;letter-spacing:-.01em;font-variation-settings:normal}
+  .hero .lead{margin-top:28px}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+  .hero-card{background:var(--ink2);border:1px solid var(--line);border-radius:28px;padding:28px}
+  .hero-card .row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+  .hero-card .row:last-child{border-bottom:0}
+  .hero-card b{font:800 22px var(--display)}
+  .hero-card span{color:var(--muted);font-size:15px}
+  .hero-card .gold{color:var(--gold)}
+  @media (max-width:900px){.hero .grid{grid-template-columns:1fr}}
+  .marquee{border-block:1px solid #1d1d20;background:var(--gold);color:var(--gold-ink);overflow:hidden;white-space:nowrap}
+  .marquee .track{display:inline-flex;animation:mq 32s linear infinite;padding:16px 0}
+  .marquee span{font:800 20px var(--display);font-variation-settings:"wdth" 115;text-transform:uppercase;padding:0 22px}
+  .marquee i{font-style:normal;opacity:.5}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){.marquee .track{animation:none}}
+  .system{background:var(--paper);color:var(--ink)}
+  .system .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .system .kicker{color:#8a6a0e}
+  .system h2 em{font-family:var(--serif);font-style:italic;font-weight:500;font-variation-settings:normal}
+  .system p.lead{color:#3c3a35;margin-top:22px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+  .stat{border-top:3px solid var(--ink);padding-top:16px}
+  .stat b{font:900 clamp(48px,6vw,80px)/1 var(--display);font-variation-settings:"wdth" 120;display:block}
+  .stat b small{font-size:.4em;margin-left:4px}
+  .stat span{color:#5d5a52;font-size:15px}
+  .pillars{display:grid;gap:14px}
+  .pillar{background:#fff;border-radius:22px;padding:24px 26px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+  .pillar .n{font:900 28px/1 var(--display);color:#b8900f}
+  .pillar h3{font-size:22px}
+  .pillar p{color:#55524b;margin-top:6px;font-size:16px}
+  @media (max-width:900px){.system .grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}}
+  .tiers h2 em,.band h2 em,.track h2 em,.mums h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold);font-variation-settings:normal}
+  .tier-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+  .tier{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px}
+  .tier.featured{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+  .tier .tag{font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .tier .price{font:900 clamp(30px,2.6vw,36px)/1 var(--display);font-variation-settings:"wdth" 112}
+  .tier .price small{display:block;font:500 14px var(--body);opacity:.7;margin-top:8px}
+  .tier .price sup{font:700 13px var(--body);vertical-align:top;margin-right:4px;opacity:.7}
+  .tier p{font-size:15px;opacity:.85}
+  .tier .btn{margin-top:auto;justify-content:center;padding:14px 18px;font-size:15px}
+  .tier.featured .btn{background:var(--ink);color:var(--paper)}
+  .tier:not(.featured) .btn{background:transparent;border:1.5px solid #4a4a50;color:var(--paper)}
+  .note{color:var(--muted);font-size:15px;margin-top:20px}
+  @media (max-width:1000px){.tier-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.tier-grid{grid-template-columns:1fr}}
+  .band{background:var(--blue);position:relative;overflow:hidden}
+  .band .grid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+  .band .big{font:900 clamp(140px,22vw,300px)/.8 var(--display);font-variation-settings:"wdth" 125;color:var(--gold);letter-spacing:-.04em}
+  .band p.lead{color:#c9d3e8;margin-top:20px}
+  .band ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+  .band li{display:flex;gap:12px;color:#e6ebf5}
+  .band li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px;flex:none}
+  @media (max-width:860px){.band .grid{grid-template-columns:1fr;gap:12px}}
+  .track .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .track-card{background:linear-gradient(#1e5c3a,#164a2e);border-radius:28px;padding:30px;color:#eaf6ee}
+  .track-card .t{font:900 54px/1 var(--display);font-variation-settings:"wdth" 118}
+  .track-card .s{opacity:.85;margin-top:6px}
+  .track-dates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+  .track-dates div{background:rgba(0,0,0,.22);border-radius:14px;padding:12px}
+  .track-dates b{display:block;font:800 13px var(--body);letter-spacing:.12em;opacity:.7}
+  .track-dates span{font:800 20px var(--display)}
+  @media (max-width:860px){.track .grid{grid-template-columns:1fr}}
+  .mums{background:var(--paper2);color:var(--ink)}
+  .mums .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .mums h2 em{color:#8a6a0e}
+  .mums .lead{color:#3c3a35;margin-top:20px}
+  .mums .steps{display:grid;gap:12px}
+  .mums .step{background:#fff;border-radius:20px;padding:22px 24px}
+  .mums .step b{font:800 20px var(--display);display:block;margin-bottom:4px}
+  .mums .step p{color:#55524b;font-size:16px}
+  @media (max-width:860px){.mums .grid{grid-template-columns:1fr}}
+  .final{text-align:center}
+  .final h2{font-size:clamp(56px,10vw,128px)}
+  .final .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:32px}
+</style>
+<style is:global>
+  .quiz{border:1px solid var(--line);border-radius:28px;background:var(--ink2);padding:clamp(24px,4vw,48px);margin-top:40px}
+  .quiz .q{font:800 clamp(26px,3.4vw,38px)/1.1 var(--display);margin-bottom:22px}
+  .quiz .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .quiz button.opt{background:var(--ink);border:1.5px solid #34343a;color:var(--paper);text-align:left;padding:20px 22px;border-radius:18px;font:600 17px var(--body);cursor:pointer;transition:border-color .15s, background .15s}
+  .quiz button.opt:hover{border-color:var(--gold)}
+  .quiz .bar{height:4px;background:#26262a;border-radius:4px;margin-bottom:28px;overflow:hidden}
+  .quiz .bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+  .quiz .res h3{font-size:clamp(34px,5vw,56px);color:var(--gold)}
+  .quiz .res p{margin:12px 0 24px;color:#d9d5cb;max-width:52ch}
+  .quiz .back{background:none;border:0;color:var(--muted);margin-top:18px;cursor:pointer;font:500 15px var(--body)}
+  @media (max-width:640px){.quiz .opts{grid-template-columns:1fr}}
+</style>
+
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="kicker">Personal training · Kigali · {site.location.split(',')[0]}</p>
+      <h1 style="margin-top:22px">Train<br/>with a <em>system.</em></h1>
+      <p class="lead">Coached sessions, a nutrition plan and a progress report every month. So you stop restarting every Monday.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#quiz">Find your programme →</a>
+        <a class="btn btn-ghost" href={url('/programmes')}>See prices</a>
+      </div>
+    </div>
+    <div class="hero-card reveal" aria-label="Coaching options">
+      <p class="kicker" style="margin-bottom:6px">Monthly coaching</p>
+      {site.tiers.slice().reverse().map(t => (
+        <div class="row"><b class={t.featured ? 'gold' : ''}>{t.name}</b><span>{t.price} RWF</span></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  {[...words, ...words, ...words, ...words].map(w => <span>{w} <i>✦</i></span>)}
+</div></div>
+
+<section class="system">
+  <div class="wrap grid">
+    <div class="reveal">
+      <p class="kicker">The Alpha Coaching System</p>
+      <h2 style="margin-top:18px">We don't sell workouts. <em>Social media has those.</em></h2>
+      <p class="lead">We sell the system that keeps you on one. Every lift is logged in Alpha OS, our tracking system. Every month you see exactly what moved, and what comes next.</p>
+      <div class="stats">
+        {site.stats.map(s => <div class="stat"><b>{s.value}{s.suffix && <small>{s.suffix}</small>}</b><span>{s.label}</span></div>)}
+      </div>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar"><span class="n">01</span><div><h3>Coached, every rep</h3><p>Form is corrected at every level, from Community to Elite. Nobody trains wrong with us.</p></div></div>
+      <div class="pillar"><span class="n">02</span><div><h3>Strength + conditioning</h3><p>CrossFit-style training: build strength and muscle while you burn fat and get fit.</p></div></div>
+      <div class="pillar"><span class="n">03</span><div><h3>Nutrition at every level</h3><p>Guidance in Community, your own plan in Semi-Private, monthly updates in Personal Training.</p></div></div>
+      <div class="pillar"><span class="n">04</span><div><h3>A report every month</h3><p>Strength charts and progress from Alpha OS, sent to you on WhatsApp. Nobody stays stuck.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tiers">
+  <div class="wrap">
+    <p class="kicker reveal">Programmes & prices</p>
+    <h2 class="reveal" style="margin-top:18px">Pick your <em>level</em> of coaching.</h2>
+    <div class="tier-grid">
+      {site.tiers.map(t => (
+        <article class={`tier reveal ${t.featured ? 'featured' : ''}`}>
+          <span class="tag">{t.tag}</span>
+          <h3>{t.name}</h3>
+          <div class="price"><sup>RWF</sup>{t.price}<small>{t.per}</small></div>
+          <p>{t.pitch}</p>
+          <a class="btn" href={t.href ? url(t.href) : wa(t.msg)} target={t.href ? undefined : '_blank'} rel="noopener">{t.cta} →</a>
+        </article>
+      ))}
+    </div>
+    <p class="note">Gym membership ({site.gymMembership} RWF / month) is paid separately to the gym. <a href={url('/programmes')} style="color:var(--gold)">Full price list and what's included →</a></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid">
+    <div class="big reveal" aria-hidden="true">84</div>
+    <div class="reveal">
+      <p class="kicker">Flagship programme</p>
+      <h2 style="margin-top:16px">ALPHA 84. <em>The 12-week transformation system.</em></h2>
+      <p class="lead">84 days of coaching, nutrition and weekly check-ins, with a fixed start date and limited places per round.</p>
+      <ul>
+        <li>Coached training, 4 days a week</li>
+        <li>Nutrition plan and weekly check-ins</li>
+        <li>Progress measured at the start, middle and end</li>
+      </ul>
+      <a class="btn btn-gold" style="margin-top:30px" href={wa('Hi Alpha Coaching, I want a place in the next ALPHA 84 round.')} target="_blank" rel="noopener">Join the next round →</a>
+    </div>
+  </div>
+</section>
+
+<section class="track">
+  <div class="wrap grid">
+    <div class="reveal">
+      <p class="kicker">New in 2027</p>
+      <h2 style="margin-top:16px">Alpha Track <em>Friday.</em></h2>
+      <p class="lead" style="margin-top:20px">Twice a month, both our teams train together outdoors at {site.trackFriday.place}. Walk, jog or run. Every level is welcome.</p>
+      <p class="lead" style="margin-top:14px"><b style="color:var(--gold)">Test Friday:</b> we measure your fitness, so you can beat your last time. <b style="color:var(--gold)">Challenge Friday:</b> a new workout format every month.</p>
+      <a class="btn btn-ghost" style="margin-top:28px" href={url('/track-friday')}>See all dates →</a>
+    </div>
+    <div class="track-card reveal">
+      <div class="t">{site.trackFriday.time}</div>
+      <div class="s">{site.trackFriday.place} · {site.trackFriday.meet}</div>
+      <div class="track-dates">
+        {site.trackFriday.dates.slice(0, 6).map(d => <div><b>{d.m.toUpperCase()}</b><span>{d.test} · {d.challenge}</span></div>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mums" id="mums">
+  <div class="wrap grid">
+    <div class="reveal">
+      <p class="kicker" style="color:#8a6a0e">Pregnancy & postpartum</p>
+      <h2 style="margin-top:16px">Strong again. <em>Safely, at your pace.</em></h2>
+      <p class="lead">We coach women through pregnancy, after birth and after a caesarean. Training adapts to your body and your stage, and it always starts with a conversation.</p>
+      <a class="btn btn-ink" style="margin-top:28px" href={wa('Hi Alpha Coaching, I want to ask about pregnancy / postpartum training.')} target="_blank" rel="noopener">Talk to us →</a>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><b>1 · We talk first</b><p>Your stage, your birth, how you feel. No training plan before we understand you.</p></div>
+      <div class="step"><b>2 · We start gently</b><p>Breathing, core and pelvic floor first. Strength comes back step by step.</p></div>
+      <div class="step"><b>3 · We build you back</b><p>Real strength and fitness, coached closely, so you feel like yourself again.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <p class="kicker reveal">30 seconds</p>
+    <h2 class="reveal" style="margin-top:16px">Find your <span class="serif" style="color:var(--gold)">programme.</span></h2>
+    <div class="quiz reveal" id="quizBox" data-wa={site.whatsapp}>
+      <div class="bar"><i id="qbar" style="width:0%"></i></div>
+      <div id="qbody"></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="reveal">Start <span class="serif" style="color:var(--gold)">today.</span></h2>
+    <p class="lead reveal" style="margin:20px auto 0">Message us on WhatsApp. We answer, we book your first session, you start.</p>
+    <div class="ctas reveal">
+      <a class="btn btn-gold" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener">Message us on WhatsApp →</a>
+      <a class="btn btn-ghost" href={url('/apply')}>Apply for Alpha Elite</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const box = document.getElementById('quizBox');
+  const body = document.getElementById('qbody');
+  const bar = document.getElementById('qbar');
+  const WA = box.dataset.wa;
+  const Q = [
+    { k: 'goal', q: 'What do you want most?', o: [['fat', 'Lose fat'], ['strength', 'Build strength and muscle'], ['mum', 'Train in pregnancy or after birth'], ['fit', 'Get fit and stay consistent']] },
+    { k: 'support', q: 'How closely should we coach you?', o: [['group', 'Train with a group'], ['small', 'A small group, close coaching'], ['one', 'One coach, just me'], ['max', 'Everything, with daily check-ins']] },
+    { k: 'start', q: 'How do you want to start?', o: [['84', 'A fixed 12-week programme'], ['month', 'Monthly, ongoing']] }
+  ];
+  const G = { fat: 'lose fat', strength: 'build strength and muscle', mum: 'train safely in pregnancy or after birth', fit: 'get fit and stay consistent' };
+  let s = {}, step = 0;
+  function result() {
+    let name, why, href;
+    if (s.goal === 'mum') { name = 'Pregnancy & postpartum'; why = 'Training adapted to your stage, coached by people who work with mums every week.'; }
+    else if (s.support === 'max') { name = 'Alpha Elite'; why = 'Our closest coaching: everything in Personal Training, plus daily check-ins and priority scheduling. Places are by application.'; href = document.querySelector('a[href$="/apply"]').getAttribute('href'); }
+    else if (s.start === '84') { name = 'ALPHA 84'; why = '12 weeks of coaching, nutrition and weekly check-ins, built to ' + (G[s.goal] || 'reach your goal') + '.'; }
+    else if (s.support === 'one') { name = 'Personal Training'; why = 'One coach, one client, a full exercise menu and a monthly nutrition plan.'; }
+    else if (s.support === 'small') { name = 'Semi-Private'; why = 'A small group with close coaching and your own nutrition plan.'; }
+    else { name = 'Community'; why = 'Train with the community, with coached form and nutrition guidance.'; }
+    const msg = 'Hi Alpha Coaching. The quiz recommended ' + name + '. My goal: ' + (G[s.goal] || '') + '. Can you send me details?';
+    return { name, why, href: href || ('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg)), cta: href ? 'Apply for Elite' : 'Send my answers on WhatsApp' };
+  }
+  function render() {
+    bar.style.width = (Math.min(step, 3) / 3 * 100) + '%';
+    body.innerHTML = '';
+    if (step < 3) {
+      const q = Q[step];
+      const h = document.createElement('div'); h.className = 'q'; h.textContent = q.q; body.append(h);
+      const g = document.createElement('div'); g.className = 'opts';
+      q.o.forEach(([v, l]) => { const b = document.createElement('button'); b.className = 'opt'; b.type = 'button'; b.textContent = l;
+        b.onclick = () => { s[q.k] = v; step = (q.k === 'goal' && v === 'mum') ? 3 : step + 1; render(); }; g.append(b); });
+      body.append(g);
+      if (step > 0) { const bk = document.createElement('button'); bk.className = 'back'; bk.type = 'button'; bk.textContent = '← Back'; bk.onclick = () => { step--; render(); }; body.append(bk); }
+    } else {
+      const r = result();
+      const d = document.createElement('div'); d.className = 'res';
+      const k = document.createElement('p'); k.className = 'kicker'; k.textContent = 'We recommend';
+      const h = document.createElement('h3'); h.textContent = r.name;
+      const p = document.createElement('p'); p.textContent = r.why;
+      const a = document.createElement('a'); a.className = 'btn btn-gold'; a.href = r.href; a.textContent = r.cta + ' →'; if (r.href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+      const re = document.createElement('button'); re.className = 'back'; re.type = 'button'; re.textContent = 'Start again'; re.onclick = () => { s = {}; step = 0; render(); };
+      d.append(k, h, p, a, document.createElement('br'), re); body.append(d);
+    }
+  }
+  render();
+</script>
+</Base>

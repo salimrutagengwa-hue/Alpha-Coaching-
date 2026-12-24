@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const elite = site.tiers.find(t => t.id === 'elite');
+const SB_URL = 'https://vxegxrvpjkavflkafhct.supabase.co';
+const SB_KEY = 'sb_publishable_CYnHiacXSG7UbXtJhMvEaQ_dvmrW1Zm';
+---
+<Base title="Apply for Alpha Elite · Alpha Coaching Kigali" description="Alpha Elite is our closest coaching, with 2 places and entry by application. Apply in 2 minutes." path="/apply">
+<style>
+  .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;padding:clamp(56px,8vw,100px) 0}
+  h1{font-size:clamp(52px,8vw,100px);font-weight:900;font-variation-settings:"wdth" 118;line-height:.9}
+  h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold);font-variation-settings:normal}
+  .price{font:900 44px/1 var(--display);margin-top:26px}
+  .price small{font:500 16px var(--body);color:var(--muted)}
+  ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+  li{display:flex;gap:10px}
+  li::before{content:'✓';color:var(--gold);font-weight:800}
+  form{background:var(--ink2);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.5vw,40px);display:grid;gap:18px}
+  label{display:grid;gap:8px;font:600 15px var(--body)}
+  label span{color:var(--muted);font-weight:500}
+  input,select,textarea{font:500 17px var(--body);color:var(--paper);background:var(--ink);border:1.5px solid #34343a;border-radius:14px;padding:14px 16px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  textarea{min-height:110px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .msg{padding:16px;border-radius:14px;font-weight:600}
+  .ok{background:#163d24;color:#c9f1d6}
+  .err{background:#4a1616;color:#ffd2d2}
+  .hp{position:absolute;left:-9999px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+<div class="wrap grid">
+  <div>
+    <p class="kicker">{elite.tag}</p>
+    <h1 style="margin-top:18px">Apply for <em>Alpha Elite.</em></h1>
+    <p class="lead" style="margin-top:22px">{elite.pitch} We take only a few Elite clients, so we can give each one our full attention.</p>
+    <div class="price">{elite.price} <small>RWF {elite.per}</small></div>
+    <ul>{elite.includes.map(i => <li>{i}</li>)}</ul>
+  </div>
+  <form id="apply" data-url={SB_URL} data-key={SB_KEY} data-wa={site.whatsapp} novalidate>
+    <h2 style="font-size:32px">Your application</h2>
+    <p style="color:var(--muted);margin-top:-6px">2 minutes. We reply on WhatsApp within 48 hours.</p>
+    <div class="row">
+      <label>Full name<input name="full_name" required maxlength="120" autocomplete="name" /></label>
+      <label>WhatsApp number<input name="whatsapp" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="07..." /></label>
+    </div>
+    <div class="row">
+      <label>Email <span>(optional)</span><input name="email" type="email" maxlength="160" autocomplete="email" /></label>
+      <label>Age<input name="age" type="number" min="14" max="90" inputmode="numeric" /></label>
+    </div>
+    <label>Your main goal
+      <select name="goal" required>
+        <option value="">Choose one</option>
+        <option>Lose fat</option><option>Build strength and muscle</option><option>Get fit and stay consistent</option>
+        <option>Pregnancy or postpartum</option><option>Sport performance</option><option>Other</option>
+      </select>
+    </label>
+    <label>Training experience
+      <select name="experience" required>
+        <option value="">Choose one</option>
+        <option>New to training</option><option>Less than 1 year</option><option>1–3 years</option><option>3+ years</option>
+      </select>
+    </label>
+    <label>Injuries or health conditions we should know <span>(optional)</span><textarea name="health_notes" maxlength="1000"></textarea></label>
+    <label>When can you train? <span>(days and times)</span><input name="preferred_times" maxlength="200" placeholder="e.g. Mon–Fri, 6–8 AM" /></label>
+    <label>Why Elite, and why now?<textarea name="why_elite" maxlength="1500" required></textarea></label>
+    <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button class="btn btn-gold" type="submit" style="justify-content:center">Send my application →</button>
+    <div id="out" role="status" aria-live="polite"></div>
+  </form>
+</div>
+<script>
+  const f = document.getElementById('apply');
+  const out = document.getElementById('out');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f).entries());
+    if (d.company) return;
+    out.innerHTML = '';
+    const missing = ['full_name', 'whatsapp', 'goal', 'experience', 'why_elite'].filter(k => !String(d[k] || '').trim());
+    if (missing.length) { out.className = 'msg err'; out.textContent = 'Please fill in your name, WhatsApp, goal, experience and why Elite.'; return; }
+    const row = { full_name: d.full_name.trim(), whatsapp: d.whatsapp.trim(), email: d.email?.trim() || null, age: d.age ? Number(d.age) : null,
+      goal: d.goal, experience: d.experience, health_notes: d.health_notes?.trim() || null, preferred_times: d.preferred_times?.trim() || null, why_elite: d.why_elite.trim() };
+    const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const r = await fetch(f.dataset.url + '/rest/v1/elite_applications', { method: 'POST',
+        headers: { 'apikey': f.dataset.key, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(row) });
+      if (!r.ok) throw new Error(String(r.status));
+      f.querySelectorAll('input,select,textarea,button').forEach(el => el.disabled = true);
+      out.className = 'msg ok';
+      out.textContent = 'Application received. We will message you on WhatsApp within 48 hours.';
+      const a = document.createElement('a'); a.className = 'btn btn-gold'; a.style.marginTop = '14px'; a.target = '_blank'; a.rel = 'noopener';
+      a.href = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent('Hi Alpha Coaching, I just applied for Alpha Elite. My name is ' + row.full_name + '.');
+      a.textContent = 'Also tell us on WhatsApp →'; out.append(document.createElement('br'), a);
+    } catch (err) {
+      btn.disabled = false; btn.textContent = 'Send my application →';
+      out.className = 'msg err'; out.textContent = 'Something went wrong. Please try again, or message us on WhatsApp.';
+    }
+  });
+</script>
+</Base>

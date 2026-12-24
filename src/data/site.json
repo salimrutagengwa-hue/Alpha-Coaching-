@@ -1,0 +1,105 @@
+{
+  "_note": "Change any price or text here. Prices are in RWF per month unless the item says otherwise.",
+  "whatsapp": "250783102699",
+  "phoneDisplay": "+250 783 102 699",
+  "email": "alphacoachingrw@gmail.com",
+  "instagram": "alpha_coachingrw",
+  "tiktok": "alphacoaching0",
+  "location": "Kacale Wellness Hub, Kigali",
+  "gymMembership": "40,000",
+  "stats": [
+    { "value": "65", "label": "clients coached" },
+    { "value": "35+", "label": "transformations" },
+    { "value": "2", "suffix": "yrs", "label": "in Kigali, and counting" }
+  ],
+  "tiers": [
+    {
+      "id": "elite",
+      "name": "Alpha Elite",
+      "tag": "Application only · 2 places",
+      "price": "300,000",
+      "per": "/ month",
+      "pitch": "Our closest coaching. For people who want everything handled.",
+      "includes": [
+        "Everything in Personal Training",
+        "Daily check-ins",
+        "7-day WhatsApp access",
+        "Body composition check every 2 weeks",
+        "Supplement and recovery plan",
+        "Strategy session every 3 months",
+        "Priority scheduling: train when it suits you"
+      ],
+      "cta": "Apply for Elite",
+      "href": "/apply",
+      "featured": true
+    },
+    {
+      "id": "pt",
+      "name": "Personal Training",
+      "tag": "One to one",
+      "price": "200,000",
+      "per": "/ month",
+      "pitch": "One coach, one client, a programme built around you.",
+      "includes": [
+        "Every session coached one to one",
+        "Full exercise menu, adapted to your body",
+        "Nutrition plan, updated every month",
+        "Monthly progress report from Alpha OS"
+      ],
+      "cta": "Book Personal Training",
+      "msg": "Hi Alpha Coaching, I'd like to start Personal Training."
+    },
+    {
+      "id": "semi",
+      "name": "Semi-Private",
+      "tag": "Small group",
+      "price": "100,000",
+      "per": "/ month",
+      "pitch": "A small group with close coaching.",
+      "includes": [
+        "Small group, close attention",
+        "Your own nutrition plan",
+        "Form coached on every rep",
+        "Monthly progress report from Alpha OS"
+      ],
+      "cta": "Book Semi-Private",
+      "msg": "Hi Alpha Coaching, I'd like to start Semi-Private coaching."
+    },
+    {
+      "id": "community",
+      "name": "Community",
+      "tag": "Group",
+      "price": "60,000",
+      "per": "/ month",
+      "pitch": "Train with the community, coached properly.",
+      "includes": [
+        "Group sessions, 4 days a week",
+        "Nutrition guidance",
+        "Form coached on every rep",
+        "Alpha Track Friday, twice a month"
+      ],
+      "cta": "Join Community",
+      "msg": "Hi Alpha Coaching, I'd like to join Community coaching."
+    }
+  ],
+  "extras": [
+    { "name": "Online coaching, Rwanda", "price": "70,000", "per": "/ month" },
+    { "name": "Online coaching, international", "price": "$150", "per": "/ month" },
+    { "name": "Nutrition guidance", "price": "30,000", "per": "/ month" },
+    { "name": "Consultation", "price": "20,000", "per": "/ session" },
+    { "name": "Walk-in training", "price": "15,000", "per": "/ session" }
+  ],
+  "trackFriday": {
+    "time": "6:00 PM",
+    "place": "Nyarutarama Track",
+    "meet": "Meeting point TV1",
+    "dates": [
+      { "m": "Jan", "test": "8", "challenge": "22" },
+      { "m": "Feb", "test": "5", "challenge": "19" },
+      { "m": "Mar", "test": "5", "challenge": "19" },
+      { "m": "Apr", "test": "2", "challenge": "16" },
+      { "m": "May", "test": "7", "challenge": "21" },
+      { "m": "Jun", "test": "4", "challenge": "18" }
+    ]
+  }
+}
