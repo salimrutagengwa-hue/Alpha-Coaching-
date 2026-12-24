@@ -263,8 +263,8 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
 
   <section class="hero">
     <div class="media">
-      <video class="vid wide" autoplay muted loop playsinline preload="auto" poster={u('/media/hero-wide-g.jpg')}><source src={u('/media/hero-wide-g.mp4')} type="video/mp4" /></video>
-      <video class="vid tall" autoplay muted loop playsinline preload="auto" poster={u('/media/hero-tall-g.jpg')}><source src={u('/media/hero-tall-g.mp4')} type="video/mp4" /></video>
+      <video class="vid wide" muted loop playsinline preload="none" poster={u('/media/hero-wide-h.jpg')} data-src={u('/media/hero-wide-h.mp4')}></video>
+      <video class="vid tall" muted loop playsinline preload="none" poster={u('/media/hero-tall-h.jpg')} data-src={u('/media/hero-tall-h.mp4')}></video>
     </div>
     <div class="copy">
       <div class="eyebrow fade-in" style="color:#fff;opacity:.85" data-i18n="hero.eyebrow">{t('hero.eyebrow')}</div>
@@ -293,8 +293,8 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     <div class="eyebrow" data-i18n="proof.eyebrow">{t('proof.eyebrow')}</div>
     <h2 class="sec-h rv" data-i18n="proof.h" set:html={t('proof.h')} />
     <div class="tgrid">
-      <figure class="tcard"><div class="frame"><video playsinline preload="none" poster={u('/media/t-lydie.jpg')}><source src={u('/media/t-lydie.mp4')} type="video/mp4" /></video><div class="play"><span data-i18n="proof.watch">{t('proof.watch')}</span><i>▶</i></div></div><blockquote data-i18n="proof.q1">{t('proof.q1')}</blockquote><cite data-i18n="proof.c1">{t('proof.c1')}</cite></figure>
-      <figure class="tcard"><div class="frame"><video playsinline preload="none" poster={u('/media/t-ingwe.jpg')}><source src={u('/media/t-ingwe.mp4')} type="video/mp4" /></video><div class="play"><span data-i18n="proof.watch">{t('proof.watch')}</span><i>▶</i></div></div><blockquote data-i18n="proof.q2">{t('proof.q2')}</blockquote><cite data-i18n="proof.c2">{t('proof.c2')}</cite></figure>
+      <figure class="tcard"><div class="frame"><video playsinline preload="none" poster={u('/media/t-lydie-s.jpg')}><source src={u('/media/t-lydie-s.mp4')} type="video/mp4" /></video><div class="play"><span data-i18n="proof.watch">{t('proof.watch')}</span><i>▶</i></div></div><blockquote data-i18n="proof.q1">{t('proof.q1')}</blockquote><cite data-i18n="proof.c1">{t('proof.c1')}</cite></figure>
+      <figure class="tcard"><div class="frame"><video playsinline preload="none" poster={u('/media/t-ingwe-s.jpg')}><source src={u('/media/t-ingwe-s.mp4')} type="video/mp4" /></video><div class="play"><span data-i18n="proof.watch">{t('proof.watch')}</span><i>▶</i></div></div><blockquote data-i18n="proof.q2">{t('proof.q2')}</blockquote><cite data-i18n="proof.c2">{t('proof.c2')}</cite></figure>
     </div>
   </div></section>
 
@@ -388,6 +388,9 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
   if (!reduce) { const lenis = new Lenis({ lerp: 0.09 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+
+  /* ---------- hero: load only the video this screen needs ---------- */
+  (() => { const v = document.querySelector(innerWidth <= 700 ? '.vid.tall' : '.vid.wide'); v.src = v.dataset.src; v.preload = 'auto'; v.play().catch(() => {}); })();
 
   /* ---------- language ---------- */
   const DICT = JSON.parse(document.getElementById('i18n').textContent);

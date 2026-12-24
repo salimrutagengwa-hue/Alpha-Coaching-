@@ -115,7 +115,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
       </div>
     </fieldset>
 
-    <fieldset data-name="Lifestyle" style="--c:#0d6b5e">
+    <fieldset data-name="Lifestyle" data-full style="--c:#0d6b5e">
       <legend>Your lifestyle</legend>
       <div class="grid">
         <label>Hours of sleep per night *<select name="sleep" required><option value="">Choose</option><option>Under 5</option><option>5–6</option><option>6–7</option><option>7–8</option><option>Over 8</option></select></label>
@@ -129,7 +129,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
       </div>
     </fieldset>
 
-    <fieldset data-name="Food" style="--c:#c8452b">
+    <fieldset data-name="Food" data-full style="--c:#c8452b">
       <legend>How you eat</legend>
       <div class="grid">
         <label>Meals per day *<select name="meals" required><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
@@ -231,7 +231,16 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
     f.querySelectorAll('fieldset[data-only] [data-req]').forEach(el => el.required = women);
   }
   f.addEventListener('change', applyConditions);
-  const active = () => sets.filter(s => !s.dataset.only || (() => { const [n, v] = s.dataset.only.split('='); return val(n) === v; })());
+  const SHORT = ['community', 'not_sure'];
+  const active = () => sets.filter(s => (!s.dataset.only || (() => { const [n, v] = s.dataset.only.split('='); return val(n) === v; })()) && !(s.hasAttribute('data-full') && SHORT.includes(val('tier'))));
+  // save the lead as soon as "About you" is done, so an unfinished form is still a lead
+  const leadId = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
+  let leadSaved = false;
+  function saveLead() {
+    if (leadSaved || f.elements.company.value) return; leadSaved = true;
+    const row = { id: leadId, tier: val('tier') || null, full_name: val('full_name'), phone: val('phone'), email: val('email') || null, age: Number(val('age')) || null, sex: val('sex') || null };
+    fetch(f.dataset.url + '/rest/v1/intake_leads', { method: 'POST', headers: { apikey: f.dataset.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row), keepalive: true }).catch(() => {});
+  }
   let i = qt ? 1 : 0;
   function show() {
     const a = active(); i = Math.max(0, Math.min(i, a.length - 1));
@@ -250,7 +259,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
     }
     return true;
   }
-  next.addEventListener('click', () => { if (!valid()) return; i++; show(); scrollTo({ top: f.getBoundingClientRect().top + scrollY - 160, behavior: 'smooth' }); });
+  next.addEventListener('click', () => { if (!valid()) return; if (active()[i].dataset.name === 'About you') saveLead(); i++; show(); scrollTo({ top: f.getBoundingClientRect().top + scrollY - 160, behavior: 'smooth' }); });
   back.addEventListener('click', () => { i--; show(); });
   applyConditions(); show();
 
@@ -267,6 +276,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
       if (val('sex') !== 'female' && box && box.closest && box.closest('fieldset[data-only]')) continue;
       if (k in data) data[k] = [].concat(data[k], v); else data[k] = (k === 'goals' || k === 'conditions') ? [v] : v;
     }
+    data.lead_id = leadId;
     const row = { tier: data.tier || null, full_name: data.full_name, phone: data.phone, email: data.email || null, data };
     send.disabled = true; send.textContent = 'Sending…'; msg.textContent = '';
     try {
