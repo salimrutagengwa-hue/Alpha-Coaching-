@@ -177,6 +177,14 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   .float{position:fixed;z-index:45;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,160%);transition:transform .5s cubic-bezier(.2,.8,.2,1);background:var(--gold);color:#120d02;font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:15px 24px;border-radius:40px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
   .float.on{transform:translate(-50%,0)}
   @media(max-width:700px){.wrap{padding:80px 20px}}
+  .sheet{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+  .sheet[hidden]{display:none}
+  .sheet-in{position:relative;width:min(1000px,100%);height:min(94svh,100%);background:#0a0a0a;border-radius:24px 24px 0 0;overflow:hidden;transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+  .sheet.open .sheet-in{transform:none}
+  .sheet iframe{width:100%;height:100%;border:0;display:block}
+  .sheet-x{position:absolute;top:14px;right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.6);color:#fff;font-size:24px;cursor:pointer}
+  body.lock{overflow:hidden}
+
 </style>
 </head>
 <body class="no-js">
@@ -185,7 +193,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     <nav class="links"><a href="#system" data-i18n="nav.system">{t('nav.system')}</a><a href="#coaches" data-i18n="nav.coaches">{t('nav.coaches')}</a><a href="#sessions" data-i18n="nav.sessions">{t('nav.sessions')}</a><a href="#programmes" data-i18n="nav.programmes">{t('nav.programmes')}</a><a href="#community" data-i18n="nav.community">{t('nav.community')}</a><a href="#faq" data-i18n="nav.faq">{t('nav.faq')}</a></nav>
     <div class="tools">
       <select class="sel" id="lang" aria-label="Language">{langs.map(l => <option value={l}>{l.toUpperCase()}</option>)}</select>
-      <a class="start" href={u('/start')} data-i18n="nav.start">{t('nav.start')}</a>
+      <a class="start" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener" data-i18n="nav.start">{t('nav.start')}</a>
     </div>
   </header>
 
@@ -265,7 +273,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     <h2 class="sec-h rv" style="margin-bottom:40px" data-i18n="tiers.h" set:html={t('tiers.h')} />
     <div class="curr" id="curr">{['RWF','USD','EUR','GBP','KES'].map((c, i) => <button type="button" data-c={c} class={i === 0 ? 'on' : ''}>{c}</button>)}</div>
     {site.tiers.map(tr => (
-      <a class={`tier ${tr.featured ? 'elite' : ''}`} href={u(`/start?tier=${tr.id}`)}>
+      <a class={`tier ${tr.featured ? 'elite' : ''}`} href={u(`/start?tier=${tr.id}`)} data-tier={tr.id}>
         <div class="n">{tr.name}<small data-i18n={`tier.${tr.id}.tag`}>{t(`tier.${tr.id}.tag`)}</small></div>
         <div class="d" data-i18n={`tier.${tr.id}.pitch`}>{t(`tier.${tr.id}.pitch`)}</div>
         <div class="p"><span class="price" data-rwf={rwfNum(tr.price)}>{tr.price} RWF</span><small data-i18n="tiers.per">{t('tiers.per')}</small></div>
@@ -289,6 +297,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   </section>
   <Footer />
   <a class="float" id="float" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener" data-i18n="cta.book">{t('cta.book')}</a>
+  <div class="sheet" id="sheet" hidden><div class="sheet-in"><button class="sheet-x" id="sheetX" aria-label="Close">×</button><iframe id="sheetF" title="Start with Alpha Coaching"></iframe></div></div>
   <script type="application/json" id="i18n" set:html={JSON.stringify(I18N)} />
 
 <script>
@@ -341,6 +350,19 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   document.querySelectorAll('#curr button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.c; store.set('alpha-cur', cur); paint(); }));
   fetch('https://open.er-api.com/v6/latest/RWF').then(r => r.json()).then(j => { if (j && j.rates) { for (const k of Object.keys(FALLBACK)) if (j.rates[k]) rates[k] = j.rates[k]; paint(); } }).catch(() => {});
   paint();
+
+
+  /* ---------- tier -> intake form slides up ---------- */
+  const sheet = document.getElementById('sheet'), sheetF = document.getElementById('sheetF');
+  function closeSheet() { sheet.classList.remove('open'); document.body.classList.remove('lock'); setTimeout(() => { sheet.hidden = true; sheetF.src = 'about:blank'; }, 550); }
+  document.querySelectorAll('.tier[data-tier]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    sheetF.src = a.getAttribute('href') + '&embed=1';
+    sheet.hidden = false; document.body.classList.add('lock'); requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('open')));
+  }));
+  document.getElementById('sheetX').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
 
   /* ---------- motion ---------- */
   // hero: letters de-blur and rise
