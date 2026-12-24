@@ -1,0 +1,31 @@
+---
+import site from '../data/site.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => base + p;
+const home = u('/preview');
+---
+<footer class="bigfoot">
+  <div class="bf-top">
+    <div class="bf-brand">
+      <a class="brand" href={home}><img src={u('/img/logo.png')} alt="" /><span>Alpha Coaching System</span></a>
+      <p>A coaching system in Kigali: coached training, nutrition and monthly progress tracking, delivered by our team of coaches.</p>
+      <a class="bf-cta" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Alpha Coaching, I want to book my first session.')}`} target="_blank" rel="noopener">Book your first session →</a>
+    </div>
+    <nav class="bf-col"><h4>Explore</h4><a href={home + '#system'}>The system</a><a href={home + '#programmes'}>Programmes & prices</a><a href={home + '#coaches'}>Our coaches</a><a href={u('/track-friday')}>Track Friday</a><a href={u('/apply')}>Apply for Elite</a></nav>
+    <nav class="bf-col"><h4>Community</h4><a href={home + '#sessions'}>Inside our sessions</a><a href={u('/gallery/anniversary')}>CrossFit Anniversary</a><a href={u('/gallery/gala')}>Alpha Gala · Chapter I</a></nav>
+    <nav class="bf-col"><h4>Help</h4><a href={home + '#faq'}>FAQ</a><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp {site.phoneDisplay}</a><a href={`mailto:${site.email}`}>{site.email}</a><span>{site.location}</span></nav>
+    <nav class="bf-col"><h4>Follow</h4><a href={`https://www.instagram.com/${site.instagram}`} target="_blank" rel="noopener">Instagram</a><a href={`https://www.tiktok.com/@${site.tiktok}`} target="_blank" rel="noopener">TikTok</a></nav>
+  </div>
+  <div class="bf-bottom"><span>© {new Date().getFullYear()} Alpha Coaching · Aelphasphere Holdings Ltd</span><span>Kigali, Rwanda</span></div>
+</footer>
+<style is:global>
+  .bigfoot{border-top:1px solid #2a2a2a;padding:72px max(24px,6vw) 32px;background:#070707}
+  .bf-top{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:40px;max-width:1400px;margin:0 auto}
+  .bf-brand p{color:#a9a69f;line-height:1.6;max-width:36ch;margin:18px 0 22px}
+  .bf-cta{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid currentColor;padding-bottom:5px}
+  .bf-col h4{font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:6px 0 18px}
+  .bf-col a,.bf-col span{display:block;color:#d2cfc8;margin:0 0 12px;font-size:15px}
+  .bf-col a:hover{color:#fff}
+  .bf-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:1400px;margin:56px auto 0;padding-top:24px;border-top:1px solid #1d1d1d;font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#77746d}
+  @media(max-width:900px){.bf-top{grid-template-columns:1fr 1fr}.bf-brand{grid-column:1/-1}}
+</style>

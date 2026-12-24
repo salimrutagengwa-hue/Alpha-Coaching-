@@ -1,0 +1,13 @@
+---
+import Editorial from '../../layouts/Editorial.astro';
+import Gallery from '../../components/Gallery.astro';
+---
+<Editorial title="Alpha Gala · Chapter I · Alpha Coaching" description="Alpha Gala Chapter I: our community dressed in white for a night of celebration.">
+  <section style="padding:150px max(24px,6vw) 60px;max-width:1500px;margin:0 auto">
+    <div class="eyebrow">Gallery · Chapter I</div>
+    <h1 class="sec-h">Alpha Gala. <em>Dress code: white.</em></h1>
+    <p style="color:#bdbab3;font-size:18px;line-height:1.6;max-width:60ch;margin:24px 0 0">The night our community traded gym clothes for suits and white dresses. Chapter II is coming on 20 February 2027.</p>
+  </section>
+  <Gallery folder="gala" count={14} />
+  <div style="height:100px"></div>
+</Editorial>

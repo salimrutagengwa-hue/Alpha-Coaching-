@@ -3,6 +3,7 @@ import '@fontsource-variable/bodoni-moda/index.css';
 import '@fontsource-variable/bodoni-moda/wght-italic.css';
 import '@fontsource-variable/inter-tight/index.css';
 import site from '../data/site.json';
+import Footer from '../components/Footer.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => base + p;
 const wa = (m: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(m)}`;
@@ -11,6 +12,8 @@ const faq = [
   ['Is the gym membership included?', `No. The gym membership (${site.gymMembership} RWF / month) is paid to the gym. Our prices are for coaching.`],
   ['I have never trained before. Can I start?', 'Yes. Every level is coached, and form is corrected on every rep. We start where you are.'],
   ['Can I train while pregnant or after birth?', 'Yes. Training adapts to your stage and always starts with a conversation.'],
+  ['Who will coach me?', 'A coach from our team: Coach Alpha or one of the assistant coaches he trains. Everyone coaches the same system.'],
+  ['What is Alpha OS?', 'Our tracking system. Your lifts, weight and measurements are logged, and every month you receive a progress report.'],
   ['How do I start?', 'Message us on WhatsApp. We answer, agree your goal and book your first session.']
 ];
 const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`/img/anniv/${k}-1200.jpg`)} 1200w, ${u(`/img/anniv/${k}-2400.jpg`)} 2400w` });
@@ -155,13 +158,43 @@ const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`
   .float{position:fixed;z-index:45;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translate(-50%,140%);transition:transform .5s cubic-bezier(.2,.8,.2,1);background:var(--gold);color:#120d02;font:600 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:18px 30px;white-space:nowrap}
   .float.on{transform:translate(-50%,0)}
   .tag{position:fixed;z-index:50;top:90px;left:50%;transform:translateX(-50%);background:#fff;color:#000;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;opacity:.85}
+  /* what */
+  .what{padding:0 max(24px,6vw) clamp(100px,12vw,170px);max-width:1400px;margin:0 auto}
+  .lede{color:#cfccc5;font-size:clamp(17px,1.4vw,20px);line-height:1.6;max-width:62ch;margin:26px 0 0}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;border-top:1px solid #2a2a2a}
+  .pillar{padding:36px 2.4vw 0 0}.pillar+.pillar{padding-left:2.4vw;border-left:1px solid #2a2a2a}
+  .pillar i{font:500 12px var(--sans);letter-spacing:.2em;color:var(--gold);font-style:normal}
+  .pillar h3{font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.2vw,34px);margin:14px 0 12px}
+  .pillar p{color:#bdbab3;line-height:1.55;margin:0}
+  @media(max-width:900px){.pillars{grid-template-columns:1fr 1fr}.pillar:nth-child(3){border-left:0;padding-left:0}.pillar{padding-bottom:32px}}
+  @media(max-width:560px){.pillars{grid-template-columns:1fr}.pillar,.pillar+.pillar{border-left:0;padding-left:0;border-bottom:1px solid #2a2a2a}}
+  /* sessions */
+  .sessions{padding:0 max(24px,6vw) clamp(100px,12vw,170px);max-width:1500px;margin:0 auto}
+  .sgrid2{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(150px,17vw,300px);gap:10px;margin-top:56px}
+  .clip{grid-column:span 2;overflow:hidden;background:#111}.clip.tall{grid-column:span 1;grid-row:span 2}
+  .clip video{width:100%;height:100%;object-fit:cover}
+  @media(max-width:700px){.sgrid2{grid-template-columns:repeat(3,1fr);grid-auto-rows:62px;grid-auto-flow:dense;gap:6px}.clip{grid-column:span 3;grid-row:span 3}.clip.tall{grid-column:span 1;grid-row:span 3}}
+  /* coaches */
+  .coaches{padding:clamp(60px,8vw,120px) max(24px,6vw);max-width:1400px;margin:0 auto}
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:56px}
+  .cc .ph{overflow:hidden;aspect-ratio:4/5;background:#141414}
+  .cc .ph img{width:100%;height:115%;object-fit:cover;object-position:50% 20%}
+  .cc .ph-empty{display:grid;place-items:center;align-content:center;gap:18px}
+  .cc .ph-empty img{width:34%;height:auto;object-fit:contain;opacity:.9}
+  .cc .ph-empty small{font:500 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+  .cc .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:22px;flex-wrap:wrap}
+  .cc h3{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3vw,44px);margin:0}
+  .cc .meta span{font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .cc p{color:#bdbab3;line-height:1.6;margin:14px 0 0;max-width:52ch}
+  @media(max-width:800px){.cgrid{grid-template-columns:1fr;gap:64px}}
+  .card .cap i{color:var(--gold)}
 </style>
 </head>
 <body>
   <div class="tag">Design preview</div>
   <header class="nav" id="nav">
     <a class="brand" href={u('/preview')}><img src={u('/img/logo.png')} alt="" /><span>Alpha Coaching System</span></a>
-    <nav class="links"><a href="#programmes">Programmes</a><a href="#coach">Coach</a><a href="#community">Community</a><a href={u('/track-friday')}>Track Friday</a><a href={u('/apply')}>Elite</a></nav>
+    <nav class="links"><a href="#system">The system</a><a href="#coaches">Coaches</a><a href="#sessions">Sessions</a><a href="#programmes">Programmes</a><a href="#community">Community</a><a href="#faq">FAQ</a></nav>
     <a class="start" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener">Start</a>
   </header>
 
@@ -185,12 +218,36 @@ const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`
     <p id="manifesto">We don't sell workouts. Social media has those. We sell <em>the system</em> that keeps you on one: every rep coached, every lift logged, every month measured.</p>
   </section>
 
+
+  <section class="what" id="system">
+    <div class="what-head">
+      <div class="eyebrow">What is Alpha Coaching</div>
+      <h2 class="sec-h">A coaching system,<br/><em>not a gym membership.</em></h2>
+      <p class="lede">Alpha Coaching System is how we train people in Kigali. Every client trains with a coach from our team, follows a programme built for them, eats to a plan and gets measured every month in Alpha OS, our tracking system. Same method, whichever coach you train with.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><i>01</i><h3>Coached training</h3><p>CrossFit-style sessions: a strength block, then a metcon. A coach watches every rep and scales every movement to your level.</p></div>
+      <div class="pillar"><i>02</i><h3>Nutrition</h3><p>Guidance built around the food you already eat. No starving, no copy-paste meal plans.</p></div>
+      <div class="pillar"><i>03</i><h3>Alpha OS tracking</h3><p>Every lift, weight and measurement is logged. Each month you receive a progress report.</p></div>
+      <div class="pillar"><i>04</i><h3>Community</h3><p>Group classes, Track Friday, hikes and the Alpha Gala. People stay because they belong.</p></div>
+    </div>
+  </section>
+
   <section class="proof">
     <div class="eyebrow">Proof</div>
     <h2 class="sec-h">Don't take our word.<br/><em>Hear it from them.</em></h2>
     <div class="tgrid">
       <figure class="tcard" style="margin:0" data-v="tl"><div class="frame"><video id="tl" playsinline preload="none" poster={u('/media/t-lydie.jpg')}><source src={u('/media/t-lydie.mp4')} type="video/mp4" /></video><div class="play"><span>Watch Lydie's story</span><i>▶</i></div></div><blockquote>Before training here, what was your biggest struggle?</blockquote><cite>Lydie · Alpha Coaching client</cite></figure>
       <figure class="tcard" style="margin:0" data-v="ti"><div class="frame"><video id="ti" playsinline preload="none" poster={u('/media/t-ingwe.jpg')}><source src={u('/media/t-ingwe.mp4')} type="video/mp4" /></video><div class="play"><span>Watch the story</span><i>▶</i></div></div><blockquote>What changed once you started?</blockquote><cite>Alpha Coaching client</cite></figure>
+    </div>
+  </section>
+
+  <section class="sessions" id="sessions">
+    <div class="eyebrow">Inside our sessions</div>
+    <h2 class="sec-h">This is what <em>a session looks like.</em></h2>
+    <p class="lede">Real classes, real clients, filmed on the floor. No stock footage.</p>
+    <div class="sgrid2">
+      {['v1','w1','w2','w3','v2','w4','v3','w5','w6'].map(k => <div class={`clip ${k[0]==='v' ? 'tall' : ''}`}><video muted loop playsinline preload="none" poster={u(`/media/s/${k}.jpg`)}><source src={u(`/media/s/${k}.mp4`)} type="video/mp4" /></video></div>)}
     </div>
   </section>
   <section class="stats">
@@ -206,14 +263,21 @@ const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`
     </div>
   </section>
 
-  <section class="coach" id="coach">
-    <div class="ph"><img id="coachImg" {...g('coach')} sizes="(max-width:800px) 100vw, 40vw" alt="Coach Alpha, head coach of Alpha Coaching" loading="lazy" /></div>
-    <div>
-      <div class="eyebrow">The coach</div>
-      <h2 class="sec-h">Led by <em>Coach Alpha.</em></h2>
-      <p>Alpha Coaching is led by Coach Alpha, a science-based strength and CrossFit coach in Kigali. In two years he has coached 65 clients, from complete beginners to athletes, including women through pregnancy and after birth. Today he leads a growing team of coaches trained in the same system.</p>
-      <ul><li>Clients coached<span>65</span></li><li>Transformations<span>35+</span></li><li>Specialities<span>Strength · CrossFit · Pre & postnatal</span></li></ul>
-      <div class="pod"><img src={u('/img/podcast.jpg')} alt="" loading="lazy" /><small>Host of<br/>Alpha Community Conversations</small></div>
+  <section class="coaches" id="coaches">
+    <div class="eyebrow">Our coaches</div>
+    <h2 class="sec-h">You train with <em>a team.</em></h2>
+    <p class="lede">Every coach at Alpha Coaching is trained by us in the same system, so your programme, your tracking and your standard stay the same.</p>
+    <div class="cgrid">
+      <article class="cc">
+        <div class="ph"><img id="coachImg" {...g('coach')} sizes="(max-width:800px) 100vw, 45vw" alt="Coach Alpha" loading="lazy" /></div>
+        <div class="meta"><h3>Coach Alpha</h3><span>Head coach & founder</span></div>
+        <p>Science-based strength and CrossFit coach. 65 clients coached in two years, from beginners to athletes, including women through pregnancy and after birth. He trains every coach on the team. Host of Alpha Community Conversations.</p>
+      </article>
+      <article class="cc">
+        <div class="ph ph-empty"><img src={u('/img/logo.png')} alt="" /><small>Photo coming soon</small></div>
+        <div class="meta"><h3>Coach Marc</h3><span>Assistant coach</span></div>
+        <p>Trained in the Alpha Coaching system. Coaches our group and semi-private sessions alongside Coach Alpha, with the same programming, the same tracking and the same standard.</p>
+      </article>
     </div>
   </section>
 
@@ -222,8 +286,8 @@ const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`
     <div class="pin">
       <div class="track" id="track">
         <div class="intro"><div class="eyebrow">The community</div><h2>More than training. <em>A community.</em></h2></div>
-        {[['community','One year of CrossFit','2026'],['gala-group','Alpha Gala','Chapter I'],['flex','Athletes of the year',''],['gala-white','Dress code: all white',''],['awards','Awards night',''],['gala-table','The gala','']].map(([k,a,b]) => (
-          <figure class="card" style="margin:0"><div class="frame"><img class="bw" {...(k.startsWith('gala')||k==='community' ? g(k) : img(k))} sizes="(max-width:700px) 78vw, 46vw" alt="" loading="lazy" /></div><figcaption class="cap"><span>{a}</span><i>{b}</i></figcaption></figure>
+        {[['community','One year of CrossFit','View gallery →','anniversary'],['gala-group','Alpha Gala · Chapter I','View gallery →','gala'],['flex','Athletes of the year','View gallery →','anniversary'],['gala-white','Dress code: all white','View gallery →','gala'],['awards','Awards night','View gallery →','anniversary'],['gala-table','The gala','View gallery →','gala']].map(([k,a,b,l]) => (
+          <a class="card" href={u(`/gallery/${l}`)}><div class="frame"><img class="bw" {...(k.startsWith('gala')||k==='community' ? g(k) : img(k))} sizes="(max-width:700px) 78vw, 46vw" alt="" loading="lazy" /></div><div class="cap"><span>{a}</span><i>{b}</i></div></a>
         ))}
       </div>
     </div>
@@ -241,7 +305,7 @@ const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`
     ))}
   </section>
 
-  <section class="faq">
+  <section class="faq" id="faq">
     <div class="eyebrow" style="margin-bottom:28px">Questions</div>
     {faq.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
   </section>
@@ -254,7 +318,7 @@ const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`
       <a class="cta" style="color:var(--gold)" href={wa('Hi Alpha Coaching, I want to book my first session.')} target="_blank" rel="noopener">Book your first session →</a>
     </div>
   </section>
-  <footer class="foot"><span>© Alpha Coaching</span><span>{site.phoneDisplay}</span><span>@{site.instagram}</span></footer>
+  <Footer />
   <a class="float" id="float" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener">Book your first session</a>
 
 <script>
@@ -303,7 +367,13 @@ const img = (k: string) => ({ src: u(`/img/anniv/${k}-2400.jpg`), srcset: `${u(`
   }));
   gsap.from('.tcard', { opacity: 0, y: 60, duration: 1.1, stagger: 0.15, ease: 'power3.out', scrollTrigger: { trigger: '.proof', start: 'top 70%' } });
   gsap.from('.step', { opacity: 0, y: 40, duration: 1, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.steps', start: 'top 70%' } });
-  gsap.fromTo('#coachImg', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.coach', start: 'top bottom', end: 'bottom top', scrub: true } });
+    // session clips play only when visible
+  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.play().catch(()=>{}); } else v.pause(); }), { threshold: 0.25 });
+  document.querySelectorAll('.clip video').forEach(v => io.observe(v));
+  gsap.from('.clip', { opacity: 0, y: 40, duration: 1, stagger: 0.06, ease: 'power3.out', scrollTrigger: { trigger: '.sessions', start: 'top 70%' } });
+  gsap.from('.pillar', { opacity: 0, y: 40, duration: 1, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.what', start: 'top 70%' } });
+  gsap.from('.cc', { opacity: 0, y: 60, duration: 1.1, stagger: 0.15, ease: 'power3.out', scrollTrigger: { trigger: '.coaches', start: 'top 70%' } });
+  gsap.fromTo('#coachImg', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.coaches', start: 'top bottom', end: 'bottom top', scrub: true } });
   // tiers
   gsap.from('.tier', { opacity: 0, y: 40, duration: 0.9, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.tiers', start: 'top 70%' } });
   // closing parallax

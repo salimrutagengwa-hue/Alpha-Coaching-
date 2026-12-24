@@ -1,0 +1,35 @@
+---
+interface Props { folder: string; count: number; captions?: string[] }
+const { folder, count } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const items = Array.from({ length: count }, (_, i) => String(i + 1).padStart(2, '0'));
+---
+<div class="masonry">
+  {items.map((n, i) => <button class="tile" data-i={i} data-full={`${base}/img/g/${folder}/${n}L.jpg`} aria-label={`Open photo ${i + 1}`}><img src={`${base}/img/g/${folder}/${n}S.jpg`} alt="" loading="lazy" /></button>)}
+</div>
+<div class="lb" id="lb" hidden><button class="lb-x" aria-label="Close">×</button><button class="lb-p" aria-label="Previous">←</button><img id="lbImg" alt="" /><button class="lb-n" aria-label="Next">→</button><span class="lb-c" id="lbC"></span></div>
+<style is:global>
+  .masonry{columns:3 320px;column-gap:14px;padding:0 max(24px,6vw);max-width:1500px;margin:0 auto}
+  .tile{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:#111;cursor:zoom-in;break-inside:avoid;overflow:hidden}
+  .tile img{width:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+  .tile:hover img{transform:scale(1.04)}
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(5,5,5,.96);display:grid;place-items:center}
+  .lb[hidden]{display:none}
+  .lb img{max-width:92vw;max-height:86vh;object-fit:contain}
+  .lb button{position:absolute;background:none;border:1px solid #444;color:#fff;width:52px;height:52px;border-radius:50%;font-size:20px;cursor:pointer}
+  .lb-x{top:20px;right:20px}.lb-p{left:20px;top:50%}.lb-n{right:20px;top:50%}
+  .lb-c{position:absolute;bottom:22px;font:500 12px var(--sans);letter-spacing:.2em;color:#aaa}
+</style>
+<script>
+  const tiles = [...document.querySelectorAll('.tile')], lb = document.getElementById('lb'), im = document.getElementById('lbImg'), c = document.getElementById('lbC');
+  let i = 0;
+  const show = (k) => { i = (k + tiles.length) % tiles.length; im.src = tiles[i].dataset.full; c.textContent = `${i + 1} / ${tiles.length}`; lb.hidden = false; };
+  tiles.forEach(t => t.addEventListener('click', () => show(+t.dataset.i)));
+  lb.querySelector('.lb-x').onclick = () => lb.hidden = true;
+  lb.querySelector('.lb-p').onclick = (e) => { e.stopPropagation(); show(i - 1); };
+  lb.querySelector('.lb-n').onclick = (e) => { e.stopPropagation(); show(i + 1); };
+  lb.addEventListener('click', e => { if (e.target === lb) lb.hidden = true; });
+  addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') lb.hidden = true; if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+  let x0 = null; lb.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+  lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+</script>
