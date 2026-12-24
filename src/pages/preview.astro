@@ -185,7 +185,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     <nav class="links"><a href="#system" data-i18n="nav.system">{t('nav.system')}</a><a href="#coaches" data-i18n="nav.coaches">{t('nav.coaches')}</a><a href="#sessions" data-i18n="nav.sessions">{t('nav.sessions')}</a><a href="#programmes" data-i18n="nav.programmes">{t('nav.programmes')}</a><a href="#community" data-i18n="nav.community">{t('nav.community')}</a><a href="#faq" data-i18n="nav.faq">{t('nav.faq')}</a></nav>
     <div class="tools">
       <select class="sel" id="lang" aria-label="Language">{langs.map(l => <option value={l}>{l.toUpperCase()}</option>)}</select>
-      <a class="start" href={wa('Hi Alpha Coaching, I want to start training.')} target="_blank" rel="noopener" data-i18n="nav.start">{t('nav.start')}</a>
+      <a class="start" href={u('/start')} data-i18n="nav.start">{t('nav.start')}</a>
     </div>
   </header>
 
@@ -265,7 +265,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     <h2 class="sec-h rv" style="margin-bottom:40px" data-i18n="tiers.h" set:html={t('tiers.h')} />
     <div class="curr" id="curr">{['RWF','USD','EUR','GBP','KES'].map((c, i) => <button type="button" data-c={c} class={i === 0 ? 'on' : ''}>{c}</button>)}</div>
     {site.tiers.map(tr => (
-      <a class={`tier ${tr.featured ? 'elite' : ''}`} href={tr.href ? u(tr.href) : wa(tr.msg ?? '')} target={tr.href ? undefined : '_blank'} rel="noopener">
+      <a class={`tier ${tr.featured ? 'elite' : ''}`} href={u(`/start?tier=${tr.id}`)}>
         <div class="n">{tr.name}<small data-i18n={`tier.${tr.id}.tag`}>{t(`tier.${tr.id}.tag`)}</small></div>
         <div class="d" data-i18n={`tier.${tr.id}.pitch`}>{t(`tier.${tr.id}.pitch`)}</div>
         <div class="p"><span class="price" data-rwf={rwfNum(tr.price)}>{tr.price} RWF</span><small data-i18n="tiers.per">{t('tiers.per')}</small></div>

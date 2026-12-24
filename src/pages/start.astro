@@ -1,0 +1,289 @@
+---
+import Editorial from '../layouts/Editorial.astro';
+import site from '../data/site.json';
+const SB_URL = 'https://vxegxrvpjkavflkafhct.supabase.co';
+const SB_KEY = 'sb_publishable_CYnHiacXSG7UbXtJhMvEaQ_dvmrW1Zm';
+const tiers = site.tiers.map(t => ({ id: t.id, name: t.name, price: t.price }));
+const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart condition', 'Back pain', 'Knee pain', 'Shoulder pain', 'Hip pain', 'Thyroid condition', 'PCOS', 'Anaemia', 'Arthritis', 'High cholesterol', 'None'];
+---
+<Editorial title="Start · Alpha Coaching" description="Tell us about yourself so we can build your plan before your first session.">
+<section class="intake">
+  <div class="head">
+    <div class="eyebrow">Start with Alpha Coaching</div>
+    <h1 class="sec-h">Tell us about you. <em>We build the plan.</em></h1>
+    <p class="lede">The more you share, the better your programme fits. It takes about 5 minutes. Your answers are private: only our coaches see them.</p>
+  </div>
+
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <div class="stepname" id="stepname"></div>
+
+  <form id="f" novalidate data-url={SB_URL} data-key={SB_KEY} data-wa={site.whatsapp}>
+    <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <fieldset data-name="Your programme" style="--c:#1740d1">
+      <legend>Which programme do you want?</legend>
+      <div class="tiles">
+        {tiers.map(t => <label class="tile"><input type="radio" name="tier" value={t.id} required /><span><b>{t.name}</b><small>{t.price} RWF / month</small></span></label>)}
+        <label class="tile"><input type="radio" name="tier" value="not_sure" /><span><b>Not sure yet</b><small>Help me choose</small></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-name="About you" style="--c:#0b4d4a">
+      <legend>About you</legend>
+      <div class="grid">
+        <label>Full name *<input name="full_name" required minlength="2" maxlength="120" autocomplete="name" /></label>
+        <label>WhatsApp number *<input name="phone" required inputmode="tel" pattern="[0-9+ ()-]{6,30}" placeholder="+250 7xx xxx xxx" autocomplete="tel" /></label>
+        <label>Email<input name="email" type="email" maxlength="200" autocomplete="email" /></label>
+        <label>Age *<input name="age" type="number" min="12" max="90" required /></label>
+        <label>Sex *<select name="sex" required><option value="">Choose</option><option value="female">Female</option><option value="male">Male</option></select></label>
+        <label>Where do you live? (area)<input name="area" placeholder="e.g. Kicukiro, Kimihurura" /></label>
+        <label>Occupation<input name="occupation" placeholder="e.g. banker, student, nurse" /></label>
+        <label>Preferred language<select name="language"><option>English</option><option>Kinyarwanda</option><option>French</option></select></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-name="Your goal" style="--c:#c8452b">
+      <legend>What do you want to achieve?</legend>
+      <div class="chips" data-group="goals">
+        {['Lose fat / weight', 'Lose belly fat', 'Build muscle', 'Get stronger', 'Grow legs & glutes', 'Improve fitness & stamina', 'Train during pregnancy', 'Recover after giving birth', 'Manage a health condition', 'Sports performance', 'Feel confident & healthy'].map(g => <label class="chip"><input type="checkbox" name="goals" value={g} /><span>{g}</span></label>)}
+      </div>
+      <div class="grid">
+        <label>Your main goal in one sentence *<input name="main_goal" required maxlength="300" placeholder="e.g. lose 8 kg before my wedding in June" /></label>
+        <label>By when?<select name="timeline"><option value="">Choose</option><option>1 month</option><option>3 months</option><option>6 months</option><option>1 year</option><option>No deadline</option></select></label>
+        <label class="wide">Why now? What made you decide?<textarea name="why_now" rows="3" maxlength="800"></textarea></label>
+        <label class="wide">What have you tried before, and what stopped you?<textarea name="tried_before" rows="3" maxlength="800"></textarea></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-name="Body" style="--c:#2a0f57">
+      <legend>Your body today</legend>
+      <div class="grid">
+        <label>Height (cm) *<input name="height_cm" type="number" min="120" max="230" required /></label>
+        <label>Weight (kg) *<input name="weight_kg" type="number" min="30" max="250" step="0.1" required /></label>
+        <label>Goal weight (kg)<input name="goal_weight_kg" type="number" min="30" max="250" step="0.1" /></label>
+        <label>Waist (cm), if you know it<input name="waist_cm" type="number" min="40" max="200" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-name="Training" style="--c:#0b1d55">
+      <legend>Your training background</legend>
+      <div class="grid">
+        <label>Experience *<select name="experience" required><option value="">Choose</option><option>Never trained</option><option>Beginner (under 6 months)</option><option>Some experience (6 months – 2 years)</option><option>Experienced (2+ years)</option><option>Returning after a long break</option></select></label>
+        <label>How active are you now? *<select name="activity_now" required><option value="">Choose</option><option>Not active</option><option>1–2 times a week</option><option>3–4 times a week</option><option>5+ times a week</option></select></label>
+        <label>Days you can train per week *<select name="days_per_week" required><option value="">Choose</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <label>Best time to train *<select name="train_time" required><option value="">Choose</option><option>Early morning</option><option>Morning</option><option>Midday</option><option>Evening</option><option>Flexible</option></select></label>
+        <label class="wide">Sports or training you have done<input name="sports_background" placeholder="e.g. football at school, gym, running" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-name="Health" style="--c:#7a1f3d">
+      <legend>Health & injuries</legend>
+      <p class="note">This keeps you safe. We never share it.</p>
+      <div class="sub">Any of these conditions?</div>
+      <div class="chips">{conditions.map(c => <label class="chip"><input type="checkbox" name="conditions" value={c} /><span>{c}</span></label>)}</div>
+      <div class="grid">
+        <label>Any injury now or in the past? *<select name="injury" required><option value="">Choose</option><option value="no">No</option><option value="current">Yes, current</option><option value="past">Yes, in the past</option></select></label>
+        <label data-show="injury=current,past" class="wide">Where, when, and does it still hurt?<textarea name="injury_details" rows="2" maxlength="800"></textarea></label>
+        <label>Any surgery? *<select name="surgery" required><option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option></select></label>
+        <label data-show="surgery=yes" class="wide">What surgery and when? (include C-section)<input name="surgery_details" maxlength="400" /></label>
+        <label>Do you take any medication?<select name="medication"><option value="no">No</option><option value="yes">Yes</option></select></label>
+        <label data-show="medication=yes">Which medication?<input name="medication_details" maxlength="400" /></label>
+        <label>Has a doctor limited your exercise?<select name="doctor_limit"><option value="no">No</option><option value="yes">Yes</option></select></label>
+        <label data-show="doctor_limit=yes">What did the doctor say?<input name="doctor_limit_details" maxlength="400" /></label>
+        <label>Chest pain, dizziness or fainting during exercise?<select name="red_flags"><option value="no">No</option><option value="yes">Yes</option></select></label>
+        <label>Allergies (food or medicine)<input name="allergies" maxlength="300" placeholder="e.g. peanuts, penicillin" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-name="Women's health" data-only="sex=female" style="--c:#b0306a">
+      <legend>Pregnancy & after birth</legend>
+      <p class="note">We coach women through pregnancy and after birth. These answers shape your plan.</p>
+      <div class="grid">
+        <label>Are you pregnant now? *<select name="pregnant" data-req><option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option></select></label>
+        <label data-show="pregnant=yes">How many weeks?<input name="pregnancy_weeks" type="number" min="1" max="42" /></label>
+        <label data-show="pregnant=yes">Has your doctor cleared you to exercise?<select name="pregnancy_cleared"><option value="">Choose</option><option>Yes</option><option>Not yet</option><option>No</option></select></label>
+        <label data-show="pregnant=yes">Any pregnancy complications?<input name="pregnancy_complications" maxlength="400" placeholder="e.g. high blood pressure, placenta issues" /></label>
+        <label>Have you given birth? *<select name="given_birth" data-req><option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option></select></label>
+        <label data-show="given_birth=yes">How long ago was your last birth?<select name="since_birth"><option value="">Choose</option><option>Under 6 weeks</option><option>6–12 weeks</option><option>3–6 months</option><option>6–12 months</option><option>1–2 years</option><option>Over 2 years</option></select></label>
+        <label data-show="given_birth=yes">Type of delivery<select name="delivery_type"><option value="">Choose</option><option>Vaginal (normal)</option><option>C-section</option><option>Both (different births)</option></select></label>
+        <label data-show="given_birth=yes">Number of children<input name="children" type="number" min="1" max="15" /></label>
+        <label data-show="given_birth=yes">Are you breastfeeding?<select name="breastfeeding"><option value="">Choose</option><option>Yes</option><option>No</option></select></label>
+        <label data-show="given_birth=yes">Cleared by your doctor after birth?<select name="postpartum_cleared"><option value="">Choose</option><option>Yes</option><option>Not yet</option><option>Didn't check</option></select></label>
+        <label data-show="given_birth=yes">Gap or bulge in your belly (diastasis)?<select name="diastasis"><option value="">Choose</option><option>No</option><option>Yes</option><option>Not sure</option></select></label>
+        <label data-show="given_birth=yes">Leaking or heaviness when jumping, coughing or lifting?<select name="pelvic_floor"><option value="">Choose</option><option>No</option><option>Sometimes</option><option>Often</option></select></label>
+        <label>Is your period regular?<select name="cycle"><option value="">Choose</option><option>Regular</option><option>Irregular</option><option>No period (pregnant, breastfeeding, menopause or other)</option></select></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-name="Lifestyle" style="--c:#0d6b5e">
+      <legend>Your lifestyle</legend>
+      <div class="grid">
+        <label>Hours of sleep per night *<select name="sleep" required><option value="">Choose</option><option>Under 5</option><option>5–6</option><option>6–7</option><option>7–8</option><option>Over 8</option></select></label>
+        <label>Stress level *<select name="stress" required><option value="">Choose</option><option>Low</option><option>Medium</option><option>High</option><option>Very high</option></select></label>
+        <label>Your work day is mostly *<select name="work_type" required><option value="">Choose</option><option>Sitting</option><option>Standing / walking</option><option>Physical work</option><option>Mixed</option></select></label>
+        <label>Do you drink alcohol? *<select name="alcohol" required><option value="">Choose</option><option value="no">No</option><option value="occasionally">Occasionally (events)</option><option value="weekly">Every week</option><option value="often">Several times a week</option></select></label>
+        <label data-show="alcohol=weekly,often">About how many drinks per week?<input name="drinks_per_week" type="number" min="0" max="100" /></label>
+        <label>Do you smoke? *<select name="smoking" required><option value="">Choose</option><option>No</option><option>Sometimes</option><option>Daily</option><option>I quit</option></select></label>
+        <label>Water per day<select name="water"><option value="">Choose</option><option>Under 1 litre</option><option>1–2 litres</option><option>2–3 litres</option><option>Over 3 litres</option></select></label>
+        <label>Coffee / energy drinks per day<select name="caffeine"><option value="">Choose</option><option>None</option><option>1</option><option>2–3</option><option>4+</option></select></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-name="Food" style="--c:#c8452b">
+      <legend>How you eat</legend>
+      <div class="grid">
+        <label>Meals per day *<select name="meals" required><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
+        <label>Do you skip breakfast?<select name="breakfast"><option value="">Choose</option><option>Never</option><option>Sometimes</option><option>Always</option></select></label>
+        <label>Eat out or order food<select name="eat_out"><option value="">Choose</option><option>Rarely</option><option>1–2 times a week</option><option>3–5 times a week</option><option>Almost every day</option></select></label>
+        <label>Sugary drinks / snacks<select name="sugar"><option value="">Choose</option><option>Rarely</option><option>Few times a week</option><option>Daily</option></select></label>
+        <label>Who cooks at home?<select name="cook"><option value="">Choose</option><option>Me</option><option>Family / partner</option><option>House help</option><option>Nobody, I buy food</option></select></label>
+        <label>Diet<select name="diet"><option value="">Choose</option><option>No restrictions</option><option>Vegetarian</option><option>Vegan</option><option>No pork</option><option>Fasting (religious)</option><option>Other</option></select></label>
+        <label class="wide">A normal day of eating (breakfast, lunch, dinner, snacks)<textarea name="typical_day" rows="3" maxlength="1000" placeholder="e.g. tea and bread, rice and beans, matoke and meat, fruit"></textarea></label>
+        <label>Foods you love<input name="foods_love" maxlength="300" /></label>
+        <label>Foods you won't eat<input name="foods_avoid" maxlength="300" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-name="Last step" style="--c:#1740d1">
+      <legend>Almost done</legend>
+      <div class="grid">
+        <label>How did you hear about us?<select name="source"><option value="">Choose</option><option>Instagram</option><option>TikTok</option><option>A friend / client</option><option>At the gym</option><option>YouTube</option><option>Other</option></select></label>
+        <label>When do you want to start?<select name="start_when"><option value="">Choose</option><option>This week</option><option>Next week</option><option>This month</option><option>Next month</option></select></label>
+        <label class="wide">Anything else your coach should know?<textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+      </div>
+      <label class="consent"><input type="checkbox" name="consent" required /> <span>I confirm my answers are true. Alpha Coaching may use them to plan my training and keep me safe. I will tell my coach if my health changes.</span></label>
+    </fieldset>
+
+    <div class="nav-btns">
+      <button type="button" class="btn ghost" id="back">← Back</button>
+      <button type="button" class="btn gold" id="next">Next →</button>
+      <button type="submit" class="btn gold" id="send" hidden>Send & open WhatsApp</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <h2 class="sec-h">Received. <em>Thank you.</em></h2>
+    <p class="lede">Your coach now has your details. WhatsApp should open so you can say hi. If it didn't, tap below.</p>
+    <a class="btn gold" id="waLink" href="#" target="_blank" rel="noopener">Open WhatsApp →</a>
+  </div>
+</section>
+
+<style is:global>
+  .intake{max-width:980px;margin:0 auto;padding:140px max(20px,5vw) 120px}
+  .intake .lede{color:#c9ccd4;font-size:18px;line-height:1.6;max-width:60ch;margin:22px 0 0}
+  .bar{height:6px;background:#1c1c1c;border-radius:6px;margin:48px 0 14px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,#e8b830,#e8b830);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .stepname{font:700 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#9aa0ad;margin-bottom:18px}
+  .intake fieldset{border:0;margin:0;padding:34px clamp(20px,3vw,40px) 38px;border-radius:22px;background:var(--c);display:none;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+  .intake fieldset.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .intake legend{float:left;width:100%;font-family:var(--display);font-weight:800;font-stretch:110%;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.02em;margin:0 0 24px;padding:0}
+  .intake .note{clear:both;margin:-10px 0 20px;color:rgba(255,255,255,.8)}
+  .intake .sub{clear:both;font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:6px 0 12px;color:rgba(255,255,255,.8)}
+  .grid{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+  .grid label{display:flex;flex-direction:column;gap:8px;font:600 14px var(--sans);color:rgba(255,255,255,.92);min-width:0}
+  .grid .wide{grid-column:1/-1}
+  .intake input:not([type=radio]):not([type=checkbox]),.intake select,.intake textarea{width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:12px;padding:14px 14px;font:400 16px var(--sans)}
+  .intake select option{color:#000}
+  .intake input:focus,.intake select:focus,.intake textarea:focus{outline:2px solid #e8b830;outline-offset:1px}
+  .intake [data-show]{display:none}.intake [data-show].vis{display:flex}
+  .tiles{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tile input,.chip input{position:absolute;opacity:0;pointer-events:none}
+  .tile span{display:block;padding:20px;border-radius:14px;border:1px solid rgba(255,255,255,.3);cursor:pointer;transition:.25s}
+  .tile b{display:block;font:800 20px var(--display)}.tile small{display:block;margin-top:6px;opacity:.8}
+  .tile input:checked+span{background:#e8b830;color:#120d02;border-color:#e8b830}
+  .chips{clear:both;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+  .chip span{display:inline-block;padding:11px 16px;border-radius:30px;border:1px solid rgba(255,255,255,.35);cursor:pointer;font:600 14px var(--sans);transition:.2s}
+  .chip input:checked+span{background:#fff;color:#111;border-color:#fff}
+  .chip input:focus-visible+span,.tile input:focus-visible+span{outline:2px solid #e8b830}
+  .consent{clear:both;display:flex;gap:12px;align-items:flex-start;margin-top:26px;font-size:15px;line-height:1.5}
+  .consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#e8b830}
+  .nav-btns{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:10px;font:700 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:17px 26px;border-radius:40px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+  .btn.gold{background:#e8b830;color:#120d02;border-color:#e8b830}
+  .btn[hidden]{display:none}
+  .btn:disabled{opacity:.6}
+  .msg{color:#ffb4a8;min-height:1.4em;margin-top:14px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px}
+  .done{padding-top:40px}
+  @media(max-width:640px){.grid,.tiles{grid-template-columns:1fr}.nav-btns .btn{padding:15px 20px}}
+</style>
+
+<script>
+  const f = document.getElementById('f');
+  const sets = [...f.querySelectorAll('fieldset')];
+  const back = document.getElementById('back'), next = document.getElementById('next'), send = document.getElementById('send');
+  const fill = document.getElementById('fill'), stepname = document.getElementById('stepname'), msg = document.getElementById('msg');
+  const val = (n) => { const el = f.elements[n]; if (!el) return ''; if (el instanceof RadioNodeList) return el.value; return el.value; };
+
+  // pre-select tier from link (?tier=pt)
+  const qt = new URLSearchParams(location.search).get('tier');
+  if (qt) { const r = f.querySelector(`input[name=tier][value="${CSS.escape(qt)}"]`); if (r) r.checked = true; }
+
+  function applyConditions() {
+    f.querySelectorAll('[data-show]').forEach(el => {
+      const [n, vals] = el.dataset.show.split('='); const on = vals.split(',').includes(val(n));
+      el.classList.toggle('vis', on);
+    });
+    // women's section required fields only when visible
+    const women = val('sex') === 'female';
+    f.querySelectorAll('fieldset[data-only] [data-req]').forEach(el => el.required = women);
+  }
+  f.addEventListener('change', applyConditions);
+  const active = () => sets.filter(s => !s.dataset.only || (() => { const [n, v] = s.dataset.only.split('='); return val(n) === v; })());
+  let i = qt ? 1 : 0;
+  function show() {
+    const a = active(); i = Math.max(0, Math.min(i, a.length - 1));
+    sets.forEach(s => s.classList.remove('on')); a[i].classList.add('on');
+    fill.style.width = ((i + 1) / a.length * 100) + '%';
+    stepname.textContent = `Step ${i + 1} of ${a.length} · ${a[i].dataset.name}`;
+    back.style.visibility = i === 0 ? 'hidden' : 'visible';
+    const last = i === a.length - 1; next.hidden = last; send.hidden = !last;
+    msg.textContent = '';
+  }
+  function valid() {
+    const cur = active()[i];
+    for (const el of cur.querySelectorAll('input,select,textarea')) {
+      if (el.closest('[data-show]') && !el.closest('[data-show]').classList.contains('vis')) continue;
+      if (!el.checkValidity()) { el.reportValidity?.(); msg.textContent = 'Please complete the highlighted answer.'; return false; }
+    }
+    return true;
+  }
+  next.addEventListener('click', () => { if (!valid()) return; i++; show(); scrollTo({ top: f.getBoundingClientRect().top + scrollY - 160, behavior: 'smooth' }); });
+  back.addEventListener('click', () => { i--; show(); });
+  applyConditions(); show();
+
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!valid()) return;
+    if (f.elements.company.value) return; // bot
+    const fd = new FormData(f); const data = {};
+    for (const [k, v] of fd.entries()) {
+      if (k === 'company' || v === '') continue;
+      const el = f.elements[k]; const box = el && (el.closest ? el : el[0]);
+      const holder = (box && box.closest && box.closest('[data-show]'));
+      if (holder && !holder.classList.contains('vis')) continue;
+      if (val('sex') !== 'female' && box && box.closest && box.closest('fieldset[data-only]')) continue;
+      if (k in data) data[k] = [].concat(data[k], v); else data[k] = (k === 'goals' || k === 'conditions') ? [v] : v;
+    }
+    const row = { tier: data.tier || null, full_name: data.full_name, phone: data.phone, email: data.email || null, data };
+    send.disabled = true; send.textContent = 'Sending…'; msg.textContent = '';
+    try {
+      const r = await fetch(f.dataset.url + '/rest/v1/intake_forms', { method: 'POST', headers: { apikey: f.dataset.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) });
+      if (!r.ok) throw new Error(String(r.status));
+      const tierLabel = f.querySelector('input[name=tier]:checked')?.closest('.tile')?.querySelector('b')?.textContent || 'a programme';
+      const text = `Hi Alpha Coaching, I'm ${data.full_name}. I just filled the intake form for ${tierLabel}. My goal: ${data.main_goal}`;
+      const link = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(text)}`;
+      document.getElementById('waLink').href = link;
+      f.hidden = true; document.querySelector('.bar').hidden = true; stepname.hidden = true;
+      document.getElementById('done').hidden = false;
+      scrollTo({ top: 0, behavior: 'smooth' });
+      window.open(link, '_blank');
+    } catch (err) {
+      send.disabled = false; send.textContent = 'Send & open WhatsApp';
+      msg.textContent = 'Could not send. Check your connection and try again, or message us on WhatsApp.';
+    }
+  });
+</script>
+</Editorial>
