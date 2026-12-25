@@ -9,14 +9,14 @@ interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => base + p;
-const home = u('/preview');
+const home = u('/');
 const wa = (m: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(m)}`;
 ---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="robots" content="noindex" /><title>{title}</title><meta name="description" content={description} />
+<title>{title}</title><meta name="description" content={description} />
 <link rel="icon" type="image/png" href={u('/favicon.png')} />
 <style is:global>
   :root{--ink:#10131a;--paper:#f6f3ec;--blue:#1740d1;--navy:#0b1d55;--gold:#e8b830;--grey:#6b6f7a;--display:'Archivo Variable','Archivo',system-ui,sans-serif;--serif:'Bodoni Moda Variable','Bodoni Moda',Didot,serif;--sans:'Inter Tight Variable','Inter Tight',system-ui,sans-serif}
