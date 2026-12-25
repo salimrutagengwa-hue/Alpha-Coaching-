@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<title>Alpha Coaching OS</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:#0a0a0a;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom))}
+  .card{width:min(400px,100%);text-align:center}
+  .logo{width:84px;height:auto;margin:0 auto 22px;display:block}
+  h1{font:800 26px/1.1 system-ui,sans-serif;letter-spacing:.14em;margin:0}
+  .sub{color:#8b8b8b;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin:12px 0 34px}
+  form{display:grid;gap:12px;text-align:left}
+  input{width:100%;padding:16px;border-radius:14px;border:1px solid #2a2a2a;background:#141414;color:#fff;font:500 16px Inter,system-ui,sans-serif}
+  input:focus{outline:2px solid #e8b830;outline-offset:1px}
+  button{padding:16px;border:0;border-radius:14px;background:#e8b830;color:#120d02;font:800 14px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  button:disabled{opacity:.6}
+  .msg{min-height:20px;color:#ff8a7a;font-size:14px;margin-top:6px;text-align:center}
+  .load{color:#8b8b8b;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+  <div class="card" id="gate">
+    <img class="logo" src="../img/logo.png" alt="">
+    <h1>ALPHA COACHING OS</h1>
+    <p class="sub">Authorised personnel only</p>
+    <form id="f" autocomplete="on">
+      <input id="em" type="email" placeholder="Email" autocomplete="username" required>
+      <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button id="go" type="submit">Sign in</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+  <p class="load" id="loading" hidden>Opening Alpha OS…</p>
+
+<script src="sb.js"></script>
+<script>
+(function () {
+  var SB_URL = 'https://vxegxrvpjkavflkafhct.supabase.co', SB_KEY = 'sb_publishable_CYnHiacXSG7UbXtJhMvEaQ_dvmrW1Zm';
+  var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+  var gate = document.getElementById('gate'), loading = document.getElementById('loading'), msg = document.getElementById('msg');
+
+  function denied(t) { loading.hidden = true; gate.hidden = false; msg.textContent = t || 'Access denied.'; }
+  function hex(h) { var a = new Uint8Array(h.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; }
+
+  async function open() {
+    gate.hidden = true; loading.hidden = false;
+    var role = await sb.rpc('os_role');
+    if (role.error || !role.data) { await sb.auth.signOut(); return denied('This account has no access.'); }
+    var sec = await sb.from('os_secret').select('v').eq('k', 'app_key').single();
+    if (sec.error) return denied('Could not open. Check your connection.');
+    var res = await fetch('app.bin?v=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return denied('Could not open. Check your connection.');
+    var buf = new Uint8Array(await res.arrayBuffer());
+    var key = await crypto.subtle.importKey('raw', hex(sec.data.v), 'AES-GCM', false, ['decrypt']);
+    var gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12));
+    var html = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    window.ALPHA_ROLE = role.data;
+    document.open(); document.write(html); document.close();
+  }
+
+  document.getElementById('f').addEventListener('submit', async function (e) {
+    e.preventDefault(); msg.textContent = '';
+    var b = document.getElementById('go'); b.disabled = true; b.textContent = 'Signing in…';
+    var r = await sb.auth.signInWithPassword({ email: document.getElementById('em').value.trim(), password: document.getElementById('pw').value });
+    b.disabled = false; b.textContent = 'Sign in';
+    if (r.error) { msg.textContent = 'Wrong email or password.'; return; }
+    try { await open(); } catch (err) { denied('Could not open. Try again.'); }
+  });
+
+  sb.auth.getSession().then(function (s) { if (s.data && s.data.session) open().catch(function () { denied(''); }); });
+})();
+</script>
+</body>
+</html>
