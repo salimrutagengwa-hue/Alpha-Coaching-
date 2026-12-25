@@ -96,7 +96,13 @@
     var email = who === 'admin' ? ADMIN_EMAIL : coachEmail(nm.value);
     if (who !== 'admin' && nm.value.replace(/[^a-z0-9]/gi, '').length < 2) { msg.textContent = 'Type your name.'; return; }
     var b = document.getElementById('go'); b.disabled = true; b.textContent = 'Signing in…';
-    var r = await sb.auth.signInWithPassword({ email: email, password: document.getElementById('pw').value });
+    var pass = document.getElementById('pw').value;
+    var r = await sb.auth.signInWithPassword({ email: email, password: pass });
+    if (r.error && who !== 'admin') {
+      var slug = nm.value.toLowerCase().replace(/[^a-z0-9]/g, '');
+      var alt = slug.indexOf('coach') === 0 && slug.length > 6 ? slug.slice(5) : 'coach' + slug;
+      r = await sb.auth.signInWithPassword({ email: alt + '@coach.alpha-os.app', password: pass });
+    }
     b.disabled = false; b.textContent = 'Sign in';
     if (r.error) { msg.textContent = who === 'admin' ? 'Wrong password.' : 'Wrong name or password.'; return; }
     try { await open(); } catch (err) { denied('Could not open. Try again.'); }
