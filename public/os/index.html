@@ -68,6 +68,7 @@
     gate.hidden = true; loading.hidden = false;
     var role = await sb.rpc('os_role');
     if (role.error || !role.data) { await sb.auth.signOut(); return denied('This account has no access.'); }
+    if (!/[?&]full=1/.test(location.search)) return location.replace('today/');
     var sec = await sb.from('os_secret').select('v').eq('k', 'app_key').single();
     if (sec.error) return denied('Could not open. Check your connection.');
     var res = await fetch('app.bin?v=' + Date.now(), { cache: 'no-store' });
@@ -78,6 +79,11 @@
     var html = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
     window.ALPHA_ROLE = role.data;
     document.open(); document.write(html); document.close();
+    setTimeout(function () { // way back to the daily screens
+      var l = document.createElement('a'); l.href = 'today/'; l.textContent = '\u2190 Today';
+      l.style.cssText = 'position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147483000;background:#232527;color:#fff;border:1px solid #5a5d60;border-radius:5px;padding:12px 15px;font:600 15px system-ui,sans-serif;text-decoration:none';
+      document.documentElement.appendChild(l);
+    }, 600);
   }
 
   var ADMIN_EMAIL = 'alphacoachingrw@gmail.com', who = null;
