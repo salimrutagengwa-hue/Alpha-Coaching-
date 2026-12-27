@@ -74,7 +74,11 @@ const health = import.meta.env.BASE_URL.replace(/\/$/, '') + '/health';
       if (!r.ok) throw new Error(String(r.status));
       try { sessionStorage.setItem('alpha-lead', JSON.stringify({ id, full_name: name, phone, tier })); } catch {}
       const plan = tier === 'not_sure' ? '' : ` I'm interested in ${el('tier').selectedOptions[0].textContent.split(',')[0]}.`;
-      (document.getElementById('waLink') as HTMLAnchorElement).href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(`Hi Alpha Coaching, I'm ${name}. My goal: ${goal}.${plan}`)}`;
+      const wa = document.getElementById('waLink') as HTMLAnchorElement, q = `phone=${f.dataset.wa}&text=${encodeURIComponent(`Hi Alpha Coaching, I'm ${name}. My goal: ${goal}.${plan}`)}`;
+      wa.href = `https://wa.me/${f.dataset.wa}?${q.slice(q.indexOf('&') + 1)}`;
+      // Android browsers: let people choose WhatsApp or WhatsApp Business. Browsers inside Instagram, TikTok or Facebook keep the normal link.
+      const ua = navigator.userAgent;
+      if (/Android/.test(ua) && !/; wv\)|Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|Snapchat/i.test(ua)) { wa.href = `intent://send?${q}#Intent;scheme=whatsapp;S.browser_fallback_url=${encodeURIComponent(wa.href)};end`; wa.removeAttribute('target'); }
       document.getElementById('ask')!.hidden = true; document.getElementById('done')!.hidden = false; scrollTo(0, 0);
     } catch { send.disabled = false; send.textContent = 'Send'; msg.textContent = 'Not sent. Check your internet and try again.'; }
   });
