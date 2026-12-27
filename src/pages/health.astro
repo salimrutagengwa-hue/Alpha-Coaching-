@@ -20,7 +20,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
   <form id="f" novalidate data-url={SB_URL} data-key={SB_KEY} data-wa={site.whatsapp}>
     <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-    <fieldset data-name="Your programme" style="--c:#1740d1">
+    <fieldset data-name="Your programme" style="--c:#17327f">
       <legend>Which programme do you want?</legend>
       <div class="tiles">
         {tiers.map(t => <label class="tile"><input type="radio" name="tier" value={t.id} required /><span><b>{t.name}</b><small>{t.price} RWF / month</small></span></label>)}
@@ -144,7 +144,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
       </div>
     </fieldset>
 
-    <fieldset data-name="Last step" style="--c:#1740d1">
+    <fieldset data-name="Last step" style="--c:#17327f">
       <legend>Almost done</legend>
       <div class="grid">
         <label>How did you hear about us?<select name="source"><option value="">Choose</option><option>Instagram</option><option>TikTok</option><option>A friend / client</option><option>At the gym</option><option>YouTube</option><option>Other</option></select></label>

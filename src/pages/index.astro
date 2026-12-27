@@ -41,12 +41,12 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   /* colour sections */
   .s{background:var(--bg);color:var(--fg);--line:rgba(255,255,255,.16);--muted:rgba(255,255,255,.78);--grey:rgba(255,255,255,.6);--accent:var(--gold);--fg:#fff}
   .s-black{--bg:#0a0a0a}
-  .s-blue{--bg:#1740d1;--accent:#ffd34d}
+  .s-blue{--bg:#17327f;--accent:#ffd34d}
   .s-teal{--bg:#0b4d4a;--accent:#f5c242}
   .s-purple{--bg:#2a0f57;--accent:#ff9fd0}
   .s-navy{--bg:#0b1d55}
   .s-coral{--bg:#c8452b;--accent:#ffe3a1}
-  .s-gold{--bg:#e8b830;--fg:#0b1d55;--line:rgba(11,29,85,.2);--muted:rgba(11,29,85,.8);--grey:rgba(11,29,85,.65);--accent:#1740d1}
+  .s-gold{--bg:#e8b830;--fg:#0b1d55;--line:rgba(11,29,85,.2);--muted:rgba(11,29,85,.8);--grey:rgba(11,29,85,.65);--accent:#17327f}
   .wrap{max-width:1400px;margin:0 auto;padding:clamp(90px,11vw,160px) max(24px,6vw)}
   .eyebrow{font:600 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--grey,#ddd)}
   .sec-h{font-family:var(--display);font-weight:800;font-stretch:112%;font-size:clamp(36px,5.4vw,88px);line-height:1;letter-spacing:-.025em;margin:16px 0 0;text-wrap:balance}
@@ -175,7 +175,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:56px}
   .cc .ph{overflow:hidden;aspect-ratio:4/5;border-radius:18px;background:#0b1d55}
   .cc .ph img{width:100%;height:115%;object-fit:cover;object-position:50% 25%}
-  .cc .ph-empty{display:grid;place-items:center;align-content:center;gap:18px;background:linear-gradient(140deg,#1740d1,#2a0f57)}
+  .cc .ph-empty{display:grid;place-items:center;align-content:center;gap:18px;background:#17327f}
   .cc .ph-empty img{width:34%;height:auto;object-fit:contain}
   .cc .ph-empty small{font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7)}
   .cc .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:22px;flex-wrap:wrap}
@@ -314,7 +314,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     <h2 class="sec-h rv" data-i18n="what.h" set:html={t('what.h')} />
     <p class="lede" data-i18n="what.p">{t('what.p')}</p>
     <div class="pillars">
-      {[['#1740d1',1],['#c8452b',2],['#2a0f57',3],['#0b1d55',4]].map(([c,n]) => <div class="pillar" style={`--pc:${c}`}><i>0{n}</i><h3 data-i18n={`p${n}.h`}>{t(`p${n}.h`)}</h3><p data-i18n={`p${n}.p`}>{t(`p${n}.p`)}</p></div>)}
+      {[['#17327f',1],['#c8452b',2],['#2a0f57',3],['#0b1d55',4]].map(([c,n]) => <div class="pillar" style={`--pc:${c}`}><i>0{n}</i><h3 data-i18n={`p${n}.h`}>{t(`p${n}.h`)}</h3><p data-i18n={`p${n}.p`}>{t(`p${n}.p`)}</p></div>)}
     </div>
   </div></section>
 
