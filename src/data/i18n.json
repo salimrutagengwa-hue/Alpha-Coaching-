@@ -127,7 +127,18 @@
   "co.a.cred": "Head Coach, Kacale Wellness Hub",
   "co.a.s1": "Strength & fat-loss programming",
   "co.a.s2": "CrossFit & functional conditioning",
-  "co.a.s3": "Prenatal, postpartum & injury modification"
+  "co.a.s3": "Prenatal, postpartum & injury modification",
+  "mum.eyebrow": "For mums",
+  "mum.h": "Pregnant, or just had a baby? <em>Train safely.</em>",
+  "mum.p": "Your body is doing something different now, so your training should be different too. We adapt it to your stage.",
+  "mum.1h": "First, your doctor",
+  "mum.1p": "Ask your doctor or midwife if you can train, and tell us what they said. If the answer is not yet, we wait.",
+  "mum.2h": "Then, your stage",
+  "mum.2p": "Your coach asks about your pregnancy, your birth and how you feel. Then we choose movements that suit you now.",
+  "mum.3h": "Always, your signals",
+  "mum.3p": "If you feel pain, dizziness or anything unusual, we stop. You speak to your doctor before you train again.",
+  "mum.cta": "Ask us on WhatsApp",
+  "mum.note": "Never trained before? That's fine. We start where you are."
  },
  "fr": {
   "nav.system": "Le système",
@@ -257,7 +268,18 @@
   "co.a.cred": "Head Coach, Kacale Wellness Hub",
   "co.a.s1": "Programmation force & perte de graisse",
   "co.a.s2": "CrossFit & conditionnement fonctionnel",
-  "co.a.s3": "Adaptation prénatale, post-partum & blessures"
+  "co.a.s3": "Adaptation prénatale, post-partum & blessures",
+  "mum.eyebrow": "Pour les mamans",
+  "mum.h": "Enceinte, ou jeune maman ? <em>Entraînez‑vous en sécurité.</em>",
+  "mum.p": "Votre corps vit quelque chose de différent, votre entraînement doit donc l'être aussi. Nous l'adaptons à votre étape.",
+  "mum.1h": "D'abord, votre médecin",
+  "mum.1p": "Demandez à votre médecin ou sage-femme si vous pouvez vous entraîner, et dites-nous sa réponse. Si c'est « pas encore », nous attendons.",
+  "mum.2h": "Ensuite, votre étape",
+  "mum.2p": "Votre coach vous parle de votre grossesse, de votre accouchement et de votre forme. Puis nous choisissons les mouvements qui vous conviennent.",
+  "mum.3h": "Toujours, vos signaux",
+  "mum.3p": "Douleur, vertige ou sensation inhabituelle : on s'arrête. Vous parlez à votre médecin avant de reprendre.",
+  "mum.cta": "Écrivez-nous sur WhatsApp",
+  "mum.note": "Jamais entraînée ? Aucun souci. On part de là où vous en êtes."
  },
  "rw": {}
 }

@@ -171,6 +171,13 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   .step::before{content:'';position:absolute;inset:auto 0 0 0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
   .step.lit::before{transform:scaleX(1)}
   @media(max-width:800px){.sgrid{grid-template-columns:1fr}}
+  /* mums */
+  .mums{list-style:none;margin:48px 0 36px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+  .mums li{border-top:1px solid var(--line);padding:22px 0 26px}
+  .mums h3{font-family:var(--display);font-weight:700;font-size:clamp(22px,2vw,28px);margin:0 0 8px;color:var(--accent)}
+  .mums p{margin:0;font-size:17px;line-height:1.55;color:var(--fg)}
+  .mnote{margin-top:22px;font-size:17px}
+  @media(max-width:800px){.mums{grid-template-columns:1fr}}
   /* coaches */
   .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:56px}
   .cc .ph{overflow:hidden;aspect-ratio:4/5;border-radius:18px;background:#0b1d55}
@@ -358,6 +365,15 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     <div class="eyebrow" data-i18n="steps.eyebrow">{t('steps.eyebrow')}</div>
     <h2 class="sec-h rv" data-i18n="steps.h" set:html={t('steps.h')} />
     <div class="sgrid">{[1,2,3].map(n => <div class="step"><b>0{n}</b><h3 data-i18n={`s${n}.h`}>{t(`s${n}.h`)}</h3><p data-i18n={`s${n}.p`}>{t(`s${n}.p`)}</p></div>)}</div>
+  </div></section>
+
+  <section class="s s-teal" id="mums"><div class="wrap">
+    <div class="eyebrow" data-i18n="mum.eyebrow">{t('mum.eyebrow')}</div>
+    <h2 class="sec-h rv" data-i18n="mum.h" set:html={t('mum.h')} />
+    <p class="lede" data-i18n="mum.p">{t('mum.p')}</p>
+    <ol class="mums">{[1,2,3].map(n => <li><h3 data-i18n={`mum.${n}h`}>{t(`mum.${n}h`)}</h3><p data-i18n={`mum.${n}p`}>{t(`mum.${n}p`)}</p></li>)}</ol>
+    <a class="btn gold" href={wa('MAMA. Hi Alpha Coaching, I want to ask about training as a mum.')} target="_blank" rel="noopener"><span data-i18n="mum.cta">{t('mum.cta')}</span></a>
+    <p class="lede mnote" data-i18n="mum.note">{t('mum.note')}</p>
   </div></section>
 
   <section class="s s-black" id="coaches"><div class="wrap">
