@@ -78,7 +78,7 @@ const health = import.meta.env.BASE_URL.replace(/\/$/, '') + '/health';
       wa.href = `https://wa.me/${f.dataset.wa}?${q.slice(q.indexOf('&') + 1)}`;
       // Android browsers: let people choose WhatsApp or WhatsApp Business. Browsers inside Instagram, TikTok or Facebook keep the normal link.
       const ua = navigator.userAgent;
-      if (/Android/.test(ua) && !/; wv\)|Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|Snapchat/i.test(ua)) { wa.href = `intent://send?${q}#Intent;scheme=whatsapp;S.browser_fallback_url=${encodeURIComponent(wa.href)};end`; wa.removeAttribute('target'); }
+      if (/Android/.test(ua) && !/; wv\)|Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|Snapchat/i.test(ua)) { wa.href = `intent://send?${q}#Intent;scheme=whatsapp;S.browser_fallback_url=${encodeURIComponent(wa.href)};end`; wa.target = '_top'; }
       document.getElementById('ask')!.hidden = true; document.getElementById('done')!.hidden = false; scrollTo(0, 0);
     } catch { send.disabled = false; send.textContent = 'Send'; msg.textContent = 'Not sent. Check your internet and try again.'; }
   });
