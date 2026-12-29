@@ -23,10 +23,10 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Alpha Coaching System · Personal Coaching & CrossFit in Kigali</title>
+<title>Alpha Coaching · Personal Coaching & CrossFit in Kigali</title>
 <meta name="description" content="Coached CrossFit-style training, nutrition and monthly progress tracking in Kigali. Personal training, semi-private and group coaching, including pregnancy and postpartum." />
 <link rel="canonical" href={new URL(import.meta.env.BASE_URL, Astro.site).href} />
-<meta property="og:title" content="Alpha Coaching System · Kigali" />
+<meta property="og:title" content="Alpha Coaching · Kigali" />
 <meta property="og:description" content="Stop restarting. Start the system. Coached training, nutrition and monthly progress tracking." />
 <meta property="og:image" content={new URL(u('/img/og.png'), Astro.site).href} />
 <meta property="og:type" content="website" />
@@ -257,7 +257,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
 </head>
 <body class={import.meta.env.PUBLIC_LOOK === 'calm' ? 'no-js calm' : 'no-js'}>
   <header class="nav" id="nav">
-    <a class="brand" href={u('/')}><img src={u('/img/logo.png')} alt="Alpha Coaching System" /><span>Alpha Coaching System</span></a>
+    <a class="brand" href={u('/')}><img src={u('/img/logo.png')} alt="Alpha Coaching" /><span>Alpha Coaching</span></a>
     <nav class="links"><a href="#system" data-i18n="nav.system">{t('nav.system')}</a><a href="#coaches" data-i18n="nav.coaches">{t('nav.coaches')}</a><a href="#sessions" data-i18n="nav.sessions">{t('nav.sessions')}</a><a href="#programmes" data-i18n="nav.programmes">{t('nav.programmes')}</a><a href="#community" data-i18n="nav.community">{t('nav.community')}</a><a href="#faq" data-i18n="nav.faq">{t('nav.faq')}</a></nav>
     <div class="tools">
       <select class="sel" id="lang" aria-label="Language">{langs.map(l => <option value={l}>{l.toUpperCase()}</option>)}</select>

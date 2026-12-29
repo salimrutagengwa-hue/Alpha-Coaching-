@@ -4,12 +4,12 @@ import site from '../data/site.json';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Alpha Coaching, tell me when Alpha Gear drops.')}`;
 ---
-<Editorial title="Alpha Gear · Alpha Coaching" description="Alpha Gear: training wear and gear from the Alpha Coaching System. Coming soon.">
+<Editorial title="Alpha Gear · Alpha Coaching" description="Alpha Gear: training wear and gear from Alpha Coaching. Coming soon.">
   <section class="gear-hero">
     <img class="gear-logo" src={base + '/img/logo.png'} alt="" />
     <div class="eyebrow">The Alpha Coaching shop</div>
     <h1 class="sec-h">Alpha Gear. <em>Coming soon.</em></h1>
-    <p>Training wear and gear from the Alpha Coaching System, made for the way we train. Be the first to know when it drops.</p>
+    <p>Training wear and gear from Alpha Coaching, made for the way we train. Be the first to know when it drops.</p>
     <a class="gbtn" href={wa} target="_blank" rel="noopener">Tell me when it drops →</a>
   </section>
   <style is:global>

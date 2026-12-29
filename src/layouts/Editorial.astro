@@ -36,7 +36,7 @@ const wa = (m: string) => `https://wa.me/${site.whatsapp}?text=${encodeURICompon
 <script is:inline>if(new URLSearchParams(location.search).get('embed'))document.documentElement.classList.add('embed');</script>
 </head>
 <body>
-  <header class="nav"><a class="brand" href={home}><img src={u('/img/logo.png')} alt="" /><span>Alpha Coaching System</span></a>
+  <header class="nav"><a class="brand" href={home}><img src={u('/img/logo.png')} alt="" /><span>Alpha Coaching</span></a>
   <nav class="links"><a href={home + '#system'}>The system</a><a href={home + '#programmes'}>Programmes</a><a href={home + '#coaches'}>Coaches</a><a href={home + '#community'}>Community</a><a href={home + '#faq'}>FAQ</a></nav>
   <a class="start" href={wa('Hi Alpha Coaching, I want to book my first session.')} target="_blank" rel="noopener">Start</a></header>
   <slot />
