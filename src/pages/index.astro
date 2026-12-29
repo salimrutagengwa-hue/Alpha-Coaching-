@@ -175,9 +175,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:56px}
   .cc .ph{overflow:hidden;aspect-ratio:4/5;border-radius:18px;background:#0b1d55}
   .cc .ph img{width:100%;height:115%;object-fit:cover;object-position:50% 25%}
-  .cc .ph-empty{display:grid;place-items:center;align-content:center;gap:18px;background:#17327f}
-  .cc .ph-empty img{width:34%;height:auto;object-fit:contain}
-  .cc .ph-empty small{font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+  .cc .ph-marc img{height:100%;object-position:50% 50%}
   .cc .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:22px;flex-wrap:wrap}
   .cc h3{font-family:var(--display);font-weight:800;font-size:clamp(28px,3vw,44px);margin:0}
   .cc .meta span{font:700 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
@@ -366,7 +364,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     <p class="lede" data-i18n="co.p">{t('co.p')}</p>
     <div class="cgrid">
       <article class="cc"><div class="ph"><img id="coachImg" {...g('coach2')} sizes="(max-width:800px) 100vw, 45vw" alt="Coach Alpha" loading="lazy" /></div><div class="meta"><h3>Coach Alpha</h3><span data-i18n="co.a.role">{t('co.a.role')}</span></div><span class="cred" data-i18n="co.a.cred">{t('co.a.cred')}</span><p data-i18n="co.a.p">{t('co.a.p')}</p><ul class="creds"><li data-i18n="co.a.s1">{t('co.a.s1')}</li><li data-i18n="co.a.s2">{t('co.a.s2')}</li><li data-i18n="co.a.s3">{t('co.a.s3')}</li></ul></article>
-      <article class="cc"><div class="ph ph-empty"><img src={u('/img/logo.png')} alt="" /><small data-i18n="co.m.photo">{t('co.m.photo')}</small></div><div class="meta"><h3>Coach Marc</h3><span data-i18n="co.m.role">{t('co.m.role')}</span></div><p data-i18n="co.m.p">{t('co.m.p')}</p></article>
+      <article class="cc"><div class="ph ph-marc"><img src={u('/img/gala/marc-2000.jpg')} srcset={`${u('/img/gala/marc-1000.jpg')} 900w, ${u('/img/gala/marc-2000.jpg')} 1723w`} sizes="(max-width:800px) 100vw, 45vw" alt="Coach Marc" loading="lazy" /></div><div class="meta"><h3>Coach Marc</h3><span data-i18n="co.m.role">{t('co.m.role')}</span></div><p data-i18n="co.m.p">{t('co.m.p')}</p></article>
     </div>
   </div></section>
 
