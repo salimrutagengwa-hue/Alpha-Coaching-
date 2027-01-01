@@ -7,7 +7,7 @@ const tiers = site.tiers.map(t => ({ id: t.id, name: t.name, price: t.price }));
 const goals = ['Lose weight', 'Build muscle', 'Grow legs & glutes', 'Get fitter', 'Train while pregnant', 'Recover after birth', 'Something else'];
 const health = import.meta.env.BASE_URL.replace(/\/$/, '') + '/health';
 ---
-<Editorial title="Start · Alpha Coaching" description="Three quick answers and we message you on WhatsApp.">
+<Editorial title="Start · Alpha Coaching" description="Three quick answers and we message you on WhatsApp." tone="pine">
 <section class="join">
   <div id="ask">
     <h1 class="sec-h">Start with us. <em>30 seconds.</em></h1>
@@ -36,23 +36,23 @@ const health = import.meta.env.BASE_URL.replace(/\/$/, '') + '/health';
 <style is:global>
   .join{max-width:640px;margin:0 auto;padding:132px max(20px,5vw) 110px}
   .join .sec-h{font-size:clamp(34px,8vw,56px)}
-  .join .lede{color:#c9ccd4;font-size:18px;line-height:1.55;margin:16px 0 26px}
-  .join form{background:#c8452b;border-radius:22px;padding:26px clamp(20px,5vw,34px) 28px;display:grid;gap:20px}
+  .join .lede{color:#dcdcd2;font-size:18px;line-height:1.55;margin:16px 0 26px}
+  .join form{background:var(--card);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:26px clamp(20px,5vw,34px) 28px;display:grid;gap:20px}
   .join form>label{display:grid;gap:8px;font:700 16px var(--sans);color:#fff;min-width:0}
-  .join input[name=full_name],.join input[name=phone],.join select{width:100%;min-height:54px;background:#7d2413;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:12px;padding:13px 14px;font:500 17px var(--sans)}
+  .join input[name=full_name],.join input[name=phone],.join select{width:100%;min-height:54px;background:#0f2822;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:12px;padding:13px 14px;font:500 17px var(--sans)}
   .join input::placeholder{color:rgba(255,255,255,.72)}
   .join select option{color:#000;background:#fff}
-  .join :is(input,select):focus{outline:3px solid #e8b830;outline-offset:1px}
+  .join :is(input,select):focus{outline:3px solid #fff;outline-offset:1px}
   .join fieldset{border:0;margin:0;padding:0;min-width:0}.join legend{font:700 16px var(--sans);padding:0;margin-bottom:10px}
   .join .chips{display:flex;flex-wrap:wrap;gap:9px}
   .join .chip{position:relative}.join .chip input{position:absolute;inset:0;opacity:0;margin:0}
   .join .chip span{display:flex;align-items:center;min-height:46px;padding:0 16px;border-radius:30px;border:1px solid rgba(255,255,255,.5);cursor:pointer;font:600 15px var(--sans);color:#fff}
   .join .chip input:checked+span{background:#fff;color:#111;border-color:#fff}
-  .join .chip input:focus-visible+span{outline:3px solid #e8b830}
+  .join .chip input:focus-visible+span{outline:3px solid #fff}
   .join .btn{display:inline-flex;align-items:center;justify-content:center;font:800 17px var(--sans);min-height:58px;padding:0 30px;border:0;border-radius:40px;background:#e8b830;color:#120d02;cursor:pointer;text-decoration:none}
   .join form .btn{width:100%}.join .btn:disabled{opacity:.6}
   .join .msg{margin:0;font-weight:700;color:#fff}.join .msg:empty{display:none}
-  .join .small{margin:0;font-size:15px;line-height:1.5;color:#fff}.join #done .small{margin-top:26px;color:#c9ccd4}.join .small a{color:#e8b830;text-decoration:underline}
+  .join .small{margin:0;font-size:15px;line-height:1.5;color:#fff}.join #done .small{margin-top:26px;color:#dcdcd2}.join .small a{color:#e8b830;text-decoration:underline}
   .join .hp{position:absolute;left:-9999px;width:1px;height:1px}
 </style>
 

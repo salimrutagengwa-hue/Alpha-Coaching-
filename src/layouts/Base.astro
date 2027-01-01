@@ -3,8 +3,10 @@ import site from '../data/site.json';
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/inter/index.css';
 import '@fontsource/lora/500-italic.css';
-interface Props { title: string; description: string; path?: string }
-const { title, description, path = '/' } = Astro.props;
+interface Props { title: string; description: string; path?: string; tone?: 'char' | 'pine' | 'plum' }
+const { title, description, path = '/', tone = 'char' } = Astro.props;
+const TONES = { char: ['#1c1a18', '#272421'], pine: ['#15372f', '#20463d'], plum: ['#3a1a27', '#4a2835'] } as const;
+const [bg, card] = TONES[tone];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (p: string) => base + p;
 const wa = (msg: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -22,7 +24,7 @@ const ld = {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" style={`--ink:${bg};--ink2:${card}`}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -34,14 +36,14 @@ const ld = {
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={new URL(base + '/img/og.png', Astro.site).toString()} />
-  <meta name="theme-color" content="#0b0b0c" />
+  <meta name="theme-color" content="#1c1a18" />
   <link rel="icon" type="image/png" href={url('/favicon.png')} />
   <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <style is:global>
     :root{
-      --ink:#0b0b0c; --ink2:#151517; --line:#2a2a2e; --paper:#f4f1ea; --paper2:#e9e4d8;
-      --gold:#e8b830; --gold-ink:#1a1405; --blue:#0f2347; --blue2:#16305f; --muted:#a7a49c; --muted-dark:#5d5a52;
+      --ink:#1c1a18; --ink2:#272421; --line:rgba(255,255,255,.16); --stone:#ece7dc; --paper:#f4f1ea; --paper2:#e9e4d8;
+      --gold:#e8b830; --gold-ink:#1a1405; --muted:#bdb8ad; --muted-dark:#5d5a52;
       --display:'Archivo Variable','Archivo',system-ui,sans-serif; --body:'Inter Variable','Inter',system-ui,sans-serif; --serif:'Lora',Georgia,serif;
       --pad:max(20px, env(safe-area-inset-left,0px));
       color-scheme:dark;
@@ -52,7 +54,7 @@ const ld = {
     img{max-width:100%;display:block}
     a{color:inherit}
     .wrap{max-width:1180px;margin:0 auto;padding-left:var(--pad);padding-right:max(20px, env(safe-area-inset-right,0px))}
-    .kicker{font:700 13px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+    .kicker{font:700 13px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
     .serif{font-family:var(--serif);font-style:italic;font-weight:500}
     h1,h2,h3{font-family:var(--display);font-variation-settings:"wdth" 112;line-height:.98;margin:0;letter-spacing:-.01em;text-wrap:balance}
     h2{font-size:clamp(40px,6.2vw,76px);font-weight:850}
@@ -69,31 +71,31 @@ const ld = {
     .reveal.in{opacity:1;transform:none}
     @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
     /* header */
-    .hdr{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #1d1d20}
+    .hdr{position:sticky;top:0;z-index:50;background:rgba(28,26,24,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.12)}
     .hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
     .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
     .brand img{height:40px;width:auto}
     .brand span{font:600 18px/1.1 var(--body);white-space:nowrap}
     .nav{display:flex;gap:28px;align-items:center}
     .nav a{text-decoration:none;font:500 15px var(--body);color:#cfcbc1}
-    .nav a:hover,.nav a[aria-current="page"]{color:var(--gold)}
+    .nav a:hover{color:var(--gold)}.nav a[aria-current="page"]{color:#fff;font-weight:700}
     .nav .btn{padding:12px 18px;font-size:14px;color:var(--gold-ink)}
     .menu-btn{display:none;background:none;border:1px solid #3a3a40;color:var(--paper);border-radius:10px;padding:10px 12px;font:600 14px var(--body)}
     @media (max-width:880px){
       .nav{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--ink);border-bottom:1px solid var(--line);padding:8px var(--pad) 20px}
       .nav.open{display:flex}
-      .nav a{padding:14px 0;border-bottom:1px solid #1d1d20;font-size:17px}
+      .nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:17px}
       .nav .btn{margin-top:14px;justify-content:center;padding:16px}
       .menu-btn{display:block}
       .brand span{font-size:16px}
     }
     /* footer */
-    .ftr{background:#070708;border-top:1px solid #1d1d20;padding:56px 0 40px}
+    .ftr{background:#121110;border-top:1px solid rgba(255,255,255,.12);padding:56px 0 40px}
     .ftr .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
-    .ftr h4{font:700 13px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+    .ftr h4{font:700 13px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
     .ftr .brand{display:flex}
     .ftr a:not(.brand){display:block;text-decoration:none;color:#cfcbc1;margin:6px 0}
-    .ftr small{display:block;color:#77746c;margin-top:40px;font-size:13px}
+    .ftr small{display:block;color:#a8a297;margin-top:40px;font-size:13px}
     @media (max-width:760px){.ftr .cols{grid-template-columns:1fr}}
     .wa-float{position:fixed;right:max(18px, env(safe-area-inset-right,0px));bottom:max(18px, env(safe-area-inset-bottom,0px));z-index:60;background:#25d366;color:#08240f;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
   </style>

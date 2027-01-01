@@ -20,7 +20,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
   <form id="f" novalidate data-url={SB_URL} data-key={SB_KEY} data-wa={site.whatsapp}>
     <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-    <fieldset data-name="Your programme" style="--c:#17327f">
+    <fieldset data-name="Your programme" style="--c:#20463d">
       <legend>Which programme do you want?</legend>
       <div class="tiles">
         {tiers.map(t => <label class="tile"><input type="radio" name="tier" value={t.id} required /><span><b>{t.name}</b><small>{t.price} RWF / month</small></span></label>)}
@@ -28,7 +28,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
       </div>
     </fieldset>
 
-    <fieldset data-name="About you" style="--c:#0b4d4a">
+    <fieldset data-name="About you" style="--c:#4a2835">
       <legend>About you</legend>
       <div class="grid">
         <label>Full name *<input name="full_name" required minlength="2" maxlength="120" autocomplete="name" /></label>
@@ -42,7 +42,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
       </div>
     </fieldset>
 
-    <fieldset data-name="Your goal" style="--c:#c8452b">
+    <fieldset data-name="Your goal" style="--c:#20463d">
       <legend>What do you want to achieve?</legend>
       <div class="chips" data-group="goals">
         {['Lose fat / weight', 'Lose belly fat', 'Build muscle', 'Get stronger', 'Grow legs & glutes', 'Improve fitness & stamina', 'Train during pregnancy', 'Recover after giving birth', 'Manage a health condition', 'Sports performance', 'Feel confident & healthy'].map(g => <label class="chip"><input type="checkbox" name="goals" value={g} /><span>{g}</span></label>)}
@@ -55,7 +55,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
       </div>
     </fieldset>
 
-    <fieldset data-name="Body" style="--c:#2a0f57">
+    <fieldset data-name="Body" style="--c:#4a2835">
       <legend>Your body today</legend>
       <div class="grid">
         <label>Height (cm) *<input name="height_cm" type="number" min="120" max="230" required /></label>
@@ -65,7 +65,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
       </div>
     </fieldset>
 
-    <fieldset data-name="Training" style="--c:#0b1d55">
+    <fieldset data-name="Training" style="--c:#20463d">
       <legend>Your training background</legend>
       <div class="grid">
         <label>Experience *<select name="experience" required><option value="">Choose</option><option>Never trained</option><option>Beginner (under 6 months)</option><option>Some experience (6 months – 2 years)</option><option>Experienced (2+ years)</option><option>Returning after a long break</option></select></label>
@@ -76,7 +76,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
       </div>
     </fieldset>
 
-    <fieldset data-name="Health" style="--c:#7a1f3d">
+    <fieldset data-name="Health" style="--c:#4a2835">
       <legend>Health & injuries</legend>
       <p class="note">This keeps you safe. We never share it.</p>
       <div class="sub">Any of these conditions?</div>
@@ -95,7 +95,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
       </div>
     </fieldset>
 
-    <fieldset data-name="Women's health" data-only="sex=female" style="--c:#b0306a">
+    <fieldset data-name="Women's health" data-only="sex=female" style="--c:#20463d">
       <legend>Pregnancy & after birth</legend>
       <p class="note">We coach women through pregnancy and after birth. These answers shape your plan.</p>
       <div class="grid">
@@ -115,7 +115,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
       </div>
     </fieldset>
 
-    <fieldset data-name="Lifestyle" data-full style="--c:#0d6b5e">
+    <fieldset data-name="Lifestyle" data-full style="--c:#4a2835">
       <legend>Your lifestyle</legend>
       <div class="grid">
         <label>Hours of sleep per night *<select name="sleep" required><option value="">Choose</option><option>Under 5</option><option>5–6</option><option>6–7</option><option>7–8</option><option>Over 8</option></select></label>
@@ -129,7 +129,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
       </div>
     </fieldset>
 
-    <fieldset data-name="Food" data-full style="--c:#c8452b">
+    <fieldset data-name="Food" data-full style="--c:#20463d">
       <legend>How you eat</legend>
       <div class="grid">
         <label>Meals per day *<select name="meals" required><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
@@ -144,7 +144,7 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
       </div>
     </fieldset>
 
-    <fieldset data-name="Last step" style="--c:#17327f">
+    <fieldset data-name="Last step" style="--c:#4a2835">
       <legend>Almost done</legend>
       <div class="grid">
         <label>How did you hear about us?<select name="source"><option value="">Choose</option><option>Instagram</option><option>TikTok</option><option>A friend / client</option><option>At the gym</option><option>YouTube</option><option>Other</option></select></label>
@@ -171,10 +171,10 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
 
 <style is:global>
   .intake{max-width:980px;margin:0 auto;padding:140px max(20px,5vw) 120px}
-  .intake .lede{color:#c9ccd4;font-size:18px;line-height:1.6;max-width:60ch;margin:22px 0 0}
-  .bar{height:6px;background:#1c1c1c;border-radius:6px;margin:48px 0 14px;overflow:hidden}
-  .fill{height:100%;width:0;background:linear-gradient(90deg,#e8b830,#e8b830);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-  .stepname{font:700 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#9aa0ad;margin-bottom:18px}
+  .intake .lede{color:#d9d5cb;font-size:18px;line-height:1.6;max-width:60ch;margin:22px 0 0}
+  .bar{height:6px;background:rgba(255,255,255,.16);border-radius:6px;margin:48px 0 14px;overflow:hidden}
+  .fill{height:100%;width:0;background:#fff;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .stepname{font:700 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#bdb8ad;margin-bottom:18px}
   .intake fieldset{border:0;margin:0;padding:34px clamp(20px,3vw,40px) 38px;border-radius:22px;background:var(--c);display:none;animation:in .5s cubic-bezier(.2,.8,.2,1)}
   .intake fieldset.on{display:block}
   @keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -186,17 +186,17 @@ const conditions = ['High blood pressure', 'Diabetes', 'Asthma', 'Heart conditio
   .grid .wide{grid-column:1/-1}
   .intake input:not([type=radio]):not([type=checkbox]),.intake select,.intake textarea{width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:12px;padding:14px 14px;font:400 16px var(--sans)}
   .intake select option{color:#000}
-  .intake input:focus,.intake select:focus,.intake textarea:focus{outline:2px solid #e8b830;outline-offset:1px}
+  .intake input:focus,.intake select:focus,.intake textarea:focus{outline:2px solid #fff;outline-offset:1px}
   .intake [data-show]{display:none}.intake [data-show].vis{display:flex}
   .tiles{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .tile input,.chip input{position:absolute;opacity:0;pointer-events:none}
   .tile span{display:block;padding:20px;border-radius:14px;border:1px solid rgba(255,255,255,.3);cursor:pointer;transition:.25s}
   .tile b{display:block;font:800 20px var(--display)}.tile small{display:block;margin-top:6px;opacity:.8}
-  .tile input:checked+span{background:#e8b830;color:#120d02;border-color:#e8b830}
+  .tile input:checked+span{background:#fff;color:#1c1a18;border-color:#fff}
   .chips{clear:both;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
   .chip span{display:inline-block;padding:11px 16px;border-radius:30px;border:1px solid rgba(255,255,255,.35);cursor:pointer;font:600 14px var(--sans);transition:.2s}
   .chip input:checked+span{background:#fff;color:#111;border-color:#fff}
-  .chip input:focus-visible+span,.tile input:focus-visible+span{outline:2px solid #e8b830}
+  .chip input:focus-visible+span,.tile input:focus-visible+span{outline:2px solid #fff}
   .consent{clear:both;display:flex;gap:12px;align-items:flex-start;margin-top:26px;font-size:15px;line-height:1.5}
   .consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#e8b830}
   .nav-btns{display:flex;justify-content:space-between;gap:12px;margin-top:22px}

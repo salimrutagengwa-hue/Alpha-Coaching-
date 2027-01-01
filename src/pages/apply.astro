@@ -5,21 +5,21 @@ const elite = site.tiers.find(t => t.id === 'elite');
 const SB_URL = 'https://vxegxrvpjkavflkafhct.supabase.co';
 const SB_KEY = 'sb_publishable_CYnHiacXSG7UbXtJhMvEaQ_dvmrW1Zm';
 ---
-<Base title="Apply for Alpha Elite · Alpha Coaching Kigali" description="Alpha Elite is our closest coaching, with 2 places and entry by application. Apply in 2 minutes." path="/apply">
+<Base title="Apply for Alpha Elite · Alpha Coaching Kigali" description="Alpha Elite is our closest coaching, with 2 places and entry by application. Apply in 2 minutes." path="/apply" tone="plum">
 <style>
-  .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;padding:clamp(56px,8vw,100px) 0}
+  .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;padding-top:clamp(56px,8vw,100px);padding-bottom:clamp(56px,8vw,100px)}
   h1{font-size:clamp(52px,8vw,100px);font-weight:900;font-variation-settings:"wdth" 118;line-height:.9}
-  h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold);font-variation-settings:normal}
+  h1 em{font-family:var(--serif);font-style:italic;font-weight:500;font-variation-settings:normal}
   .price{font:900 44px/1 var(--display);margin-top:26px}
   .price small{font:500 16px var(--body);color:var(--muted)}
   ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
   li{display:flex;gap:10px}
-  li::before{content:'✓';color:var(--gold);font-weight:800}
+  li::before{content:'✓';opacity:.7;font-weight:800}
   form{background:var(--ink2);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.5vw,40px);display:grid;gap:18px}
   label{display:grid;gap:8px;font:600 15px var(--body)}
   label span{color:var(--muted);font-weight:500}
-  input,select,textarea{font:500 17px var(--body);color:var(--paper);background:var(--ink);border:1.5px solid #34343a;border-radius:14px;padding:14px 16px;width:100%}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  input,select,textarea{font:500 17px var(--body);color:var(--paper);background:var(--ink);border:1.5px solid rgba(255,255,255,.28);border-radius:14px;padding:14px 16px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid #fff;outline-offset:1px}
   textarea{min-height:110px;resize:vertical}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .msg{padding:16px;border-radius:14px;font-weight:600}

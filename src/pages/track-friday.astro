@@ -4,13 +4,13 @@ import site from '../data/site.json';
 const tf = site.trackFriday;
 const wa = (msg: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
 ---
-<Base title="Alpha Track Friday · Outdoor training at Nyarutarama Track" description="Twice a month, Alpha Coaching trains together outdoors at Nyarutarama Track, 6:00 PM. Test Friday and Challenge Friday dates for 2027." path="/track-friday">
+<Base title="Alpha Track Friday · Outdoor training at Nyarutarama Track" description="Twice a month, Alpha Coaching trains together outdoors at Nyarutarama Track, 6:00 PM. Test Friday and Challenge Friday dates for 2027." path="/track-friday" tone="pine">
 <style>
-  .hero{padding:clamp(56px,8vw,100px) 0 40px}
+  .hero{padding-top:clamp(56px,8vw,100px);padding-bottom:40px}
   .hero h1{font-size:clamp(56px,10vw,132px);font-weight:900;font-variation-settings:"wdth" 120;line-height:.88}
-  .hero h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold);font-variation-settings:normal}
+  .hero h1 em{font-family:var(--serif);font-style:italic;font-weight:500;font-variation-settings:normal}
   .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
-  .fact{background:#164a2e;border-radius:22px;padding:22px 24px;color:#eaf6ee}
+  .fact{background:var(--stone);border-radius:22px;padding:22px 24px;color:#1c1a18}
   .fact b{display:block;font:900 30px/1.1 var(--display);margin-top:6px}
   .fact span{font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -41,7 +41,7 @@ const wa = (msg: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComp
 </section>
 <section style="padding-top:0">
   <div class="wrap">
-    <h2>2027 <span class="serif" style="color:var(--gold)">dates.</span></h2>
+    <h2>2027 <span class="serif">dates.</span></h2>
     <div style="overflow-x:auto">
       <table>
         <thead><tr><th>Month</th><th>Test Friday</th><th>Challenge Friday</th></tr></thead>

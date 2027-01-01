@@ -17,22 +17,20 @@ const faq = [
 <style>
   .head{padding:clamp(56px,8vw,100px) 0 24px}
   .head h1{font-size:clamp(52px,9vw,112px);font-weight:900;font-variation-settings:"wdth" 118;line-height:.9}
-  .head h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold);font-variation-settings:normal}
+  .head h1 em{font-family:var(--serif);font-style:italic;font-weight:500;font-variation-settings:normal}
   .head .lead{margin-top:22px}
   .plans{display:grid;gap:16px;padding-bottom:40px}
   .plan{display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:32px;align-items:center;background:var(--ink2);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,36px)}
-  .plan.featured{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+  .plan.featured{background:var(--stone);color:#1c1a18;border-color:var(--stone)}
   .plan .tag{font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
   .plan h2{font-size:clamp(32px,4vw,46px);margin-top:8px}
   .plan .price{font:900 clamp(36px,4.6vw,54px)/1 var(--display);font-variation-settings:"wdth" 112;margin-top:14px}
   .plan .price small{font:500 15px var(--body);opacity:.7;margin-left:6px}
   .plan ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
   .plan li{display:flex;gap:10px;font-size:16px}
-  .plan li::before{content:'✓';font-weight:800;color:var(--gold)}
-  .plan.featured li::before{color:var(--gold-ink)}
+  .plan li::before{content:'✓';font-weight:800;opacity:.7}
   .plan .btn{white-space:nowrap}
-  .plan:not(.featured) .btn{background:var(--gold);color:var(--gold-ink)}
-  .plan.featured .btn{background:var(--ink);color:var(--paper)}
+  .plan .btn{background:var(--gold);color:var(--gold-ink)}
   @media (max-width:900px){.plan{grid-template-columns:1fr;gap:18px}}
   .extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:28px}
   .extra{border:1px solid var(--line);border-radius:20px;padding:20px 22px}
@@ -69,7 +67,7 @@ const faq = [
 <section>
   <div class="wrap">
     <p class="kicker">More ways to train</p>
-    <h2 style="margin-top:14px">Other <span class="serif" style="color:var(--gold)">services.</span></h2>
+    <h2 style="margin-top:14px">Other <span class="serif">services.</span></h2>
     <div class="extras">
       {site.extras.map(e => <div class="extra reveal"><span>{e.name}</span><b>{e.price} <small>{e.price.startsWith('$') ? '' : 'RWF '}{e.per}</small></b></div>)}
     </div>
@@ -78,7 +76,7 @@ const faq = [
 <section style="padding-top:0">
   <div class="wrap">
     <p class="kicker">Questions</p>
-    <h2 style="margin-top:14px;margin-bottom:20px">Before you <span class="serif" style="color:var(--gold)">start.</span></h2>
+    <h2 style="margin-top:14px;margin-bottom:20px">Before you <span class="serif">start.</span></h2>
     {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
     <a class="btn btn-gold" style="margin-top:36px" href={wa('Hi Alpha Coaching, I have a question about the programmes.')} target="_blank" rel="noopener">Ask us on WhatsApp →</a>
   </div>
