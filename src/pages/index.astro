@@ -39,18 +39,16 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   body{margin:0;background:#0a0a0a;color:#fff;font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}html{overflow-x:clip}
   a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
   /* colour sections */
-  .s{background:var(--bg);color:var(--fg);--line:rgba(255,255,255,.16);--muted:rgba(255,255,255,.78);--grey:rgba(255,255,255,.6);--accent:var(--gold);--fg:#fff}
-  .s-black{--bg:#0a0a0a}
-  .s-blue{--bg:#17327f;--accent:#ffd34d}
-  .s-teal{--bg:#0b4d4a;--accent:#f5c242}
-  .s-purple{--bg:#2a0f57;--accent:#ff9fd0}
-  .s-navy{--bg:#0b1d55}
-  .s-coral{--bg:#c8452b;--accent:#ffe3a1}
-  .s-gold{--bg:#e8b830;--fg:#0b1d55;--line:rgba(11,29,85,.2);--muted:rgba(11,29,85,.8);--grey:rgba(11,29,85,.65);--accent:#17327f}
+  .s{background:var(--bg);color:var(--fg);--line:rgba(255,255,255,.16);--muted:rgba(255,255,255,.78);--grey:rgba(255,255,255,.6);--accent:#fff;--fg:#fff}
+  /* gold means "tap here": buttons, links and the logo only. Photos bring the colour. */
+  .s-char{--bg:#1c1a18}
+  .s-pine{--bg:#15372f}
+  .s-plum{--bg:#3a1a27}
+  .s-stone{--bg:#ece7dc;--fg:#1c1a18;--line:rgba(28,26,24,.16);--muted:rgba(28,26,24,.78);--grey:rgba(28,26,24,.66);--accent:#1c1a18}
   .wrap{max-width:1400px;margin:0 auto;padding:clamp(90px,11vw,160px) max(24px,6vw)}
   .eyebrow{font:600 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--grey,#ddd)}
   .sec-h{font-family:var(--display);font-weight:800;font-stretch:112%;font-size:clamp(36px,5.4vw,88px);line-height:1;letter-spacing:-.025em;margin:16px 0 0;text-wrap:balance}
-  .sec-h em,.h1 em,.hz-intro h2 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em;color:var(--accent,var(--gold))}
+  .sec-h em,.h1 em,.hz-intro h2 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em;color:inherit}
   .lede{color:var(--muted);font-size:clamp(17px,1.4vw,20px);line-height:1.6;max-width:62ch;margin:26px 0 0}
   .rv{clip-path:inset(0 0 100% 0);transform:translateY(40px)}
   .no-js .rv{clip-path:none;transform:none}
@@ -73,18 +71,18 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   .burger span:first-child{transform:translateY(-3px)}
   .burger b{font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-left:12px}
   .burger.x span:first-child{transform:rotate(45deg)}.burger.x span+span{transform:translateY(-3px) rotate(-45deg)}
-  .menu{position:fixed;inset:0;z-index:38;background:#0b1d55;clip-path:circle(0% at calc(100% - 50px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+  .menu{position:fixed;inset:0;z-index:38;background:#1c1a18;clip-path:circle(0% at calc(100% - 50px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
   .menu.open{clip-path:circle(150% at calc(100% - 50px) 40px)}
   .menu[hidden]{display:none}.menu:not(.open):not(.shut){visibility:hidden}
   .menu-in{height:100%;overflow-y:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:5vw;padding:110px max(24px,6vw) 40px}
   .m-main a{display:flex;align-items:baseline;gap:18px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-family:var(--display);font-weight:800;font-stretch:110%;font-size:clamp(28px,4.2vw,58px);letter-spacing:-.02em;line-height:1.05;opacity:0;transform:translateY(30px)}
-  .m-main a i{font:700 12px var(--sans);letter-spacing:.2em;color:var(--gold);font-style:normal;min-width:26px}
+  .m-main a i{font:700 12px var(--sans);letter-spacing:.2em;color:rgba(255,255,255,.6);font-style:normal;min-width:26px}
   .m-main a:hover span{color:var(--gold)}
-  .m-main a.gear span{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold)}
-  .m-main a em{font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;font-style:normal;background:var(--gold);color:#120d02;padding:6px 10px;border-radius:20px;align-self:center}
+  .m-main a.gear span{font-family:var(--serif);font-style:italic;font-weight:500}
+  .m-main a em{font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;font-style:normal;background:#ece7dc;color:#1c1a18;padding:6px 10px;border-radius:20px;align-self:center}
   .m-side{display:flex;flex-direction:column;gap:30px;opacity:0;transform:translateY(30px)}
-  .m-block h4{font:700 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
-  .m-block a,.m-block span{display:block;font-size:17px;margin-bottom:9px;color:#e6ebfa}
+  .m-block h4{font:700 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.66);margin:0 0 12px}
+  .m-block a,.m-block span{display:block;font-size:17px;margin-bottom:9px;color:#f1eee7}
   .m-side .btn{align-self:flex-start}
   body.mlock{overflow:hidden}
   @media(max-width:800px){.menu-in{grid-template-columns:1fr;padding-top:96px}.burger b{display:none}.burger{padding:12px 12px;width:44px;height:40px}.burger span+span{left:13px}}
@@ -119,20 +117,19 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   .marquee span{font-family:var(--display);font-weight:800;font-stretch:120%;font-size:clamp(28px,4vw,56px);letter-spacing:-.02em;padding-right:.5em;text-transform:uppercase}
   /* pillars */
   .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px;perspective:1200px}
-  .pillar{padding:30px 26px 34px;border-radius:18px;background:var(--pc);color:#fff;transform-style:preserve-3d;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .pillar{padding:30px 26px 34px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#fff;transform-style:preserve-3d;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
   .pillar i{font:700 12px var(--sans);letter-spacing:.2em;font-style:normal;opacity:.8}
   .pillar h3{font-family:var(--display);font-weight:700;font-size:clamp(22px,1.9vw,30px);margin:40px 0 12px}
   .pillar p{line-height:1.55;margin:0;opacity:.88}
   @media(max-width:900px){.pillars{grid-template-columns:1fr 1fr}}
   @media(max-width:560px){.pillars{grid-template-columns:1fr}.pillar h3{margin-top:22px}}
-  .s-wine{--bg:#5b1235;--accent:#ffd34d}
   .results{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
   .ba{margin:0}
   .ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-radius:18px;overflow:hidden}
-  .ba-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#2a0718}
+  .ba-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#2a121c}
   .ba-img img{width:100%;height:100%;object-fit:cover}
   .ba-img span{position:absolute;left:10px;top:10px;font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;background:rgba(0,0,0,.65);color:#fff;padding:7px 10px;border-radius:20px}
-  .ba-img.after span{background:var(--gold);color:#120d02}
+  .ba-img.after span{background:#fff;color:#1c1a18}
   .ba figcaption{display:flex;flex-direction:column;gap:8px;margin-top:16px}
   .ba .kg{font-family:var(--display);font-weight:800;font-stretch:115%;font-size:clamp(40px,4vw,60px);letter-spacing:-.03em;color:var(--accent);line-height:1}
   .ba figcaption span{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -153,7 +150,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   @media(max-width:700px){.tgrid{grid-template-columns:1fr;gap:56px}.tcard .frame{max-height:none}}
   /* sessions */
   .clips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
-  .clip{aspect-ratio:9/16;overflow:hidden;border-radius:16px;background:#1b0b38;clip-path:inset(12% 12% 12% 12% round 16px)}
+  .clip{aspect-ratio:9/16;overflow:hidden;border-radius:16px;background:#0f2822;clip-path:inset(12% 12% 12% 12% round 16px)}
   .clip video{width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
   @media(max-width:800px){.clips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-left:-24px;margin-right:-24px;padding:0 24px 8px;scrollbar-width:none}.clips::-webkit-scrollbar{display:none}.clip{flex:0 0 62vw;scroll-snap-align:center;clip-path:none}.clip video{transform:none}}
   .swipe{display:none;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-top:14px}
@@ -167,19 +164,19 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   /* steps */
   .sgrid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;gap:16px}
   .step{padding:34px 28px;border:1px solid var(--line);border-radius:18px;position:relative;overflow:hidden}
-  .step b{font-family:var(--display);font-weight:800;font-size:64px;line-height:1;color:var(--gold)}
+  .step b{font-family:var(--display);font-weight:800;font-size:64px;line-height:1;color:#fff}
   .step h3{font:700 22px var(--sans);margin:18px 0 10px}.step p{color:var(--muted);line-height:1.55;margin:0}
-  .step::before{content:'';position:absolute;inset:auto 0 0 0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .step::before{content:'';position:absolute;inset:auto 0 0 0;height:3px;background:rgba(255,255,255,.7);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
   .step.lit::before{transform:scaleX(1)}
   @media(max-width:800px){.sgrid{grid-template-columns:1fr}}
   /* coaches */
   .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:56px}
-  .cc .ph{overflow:hidden;aspect-ratio:4/5;border-radius:18px;background:#0b1d55}
+  .cc .ph{overflow:hidden;aspect-ratio:4/5;border-radius:18px;background:#2a121c}
   .cc .ph img{width:100%;height:115%;object-fit:cover;object-position:50% 25%}
   .cc .ph-marc img{height:100%;object-position:50% 50%}
   .cc .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:22px;flex-wrap:wrap}
   .cc h3{font-family:var(--display);font-weight:800;font-size:clamp(28px,3vw,44px);margin:0}
-  .cc .meta span{font:700 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .cc .meta span{font:700 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
   .cc p{color:var(--muted);line-height:1.6;margin:14px 0 0;max-width:52ch}
   @media(max-width:800px){.cgrid{grid-template-columns:1fr;gap:56px}}
   /* community */
@@ -189,28 +186,29 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   .card img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
   .card:hover img{transform:scale(1.06)}
   .card .cap{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase}
-  .card .cap i{font-style:normal;color:var(--accent)}
+  .card .cap i{font-style:normal;color:var(--gold)}
   @media(max-width:800px){.cards{grid-template-columns:1fr 1fr;gap:20px 12px}.card .cap{flex-direction:column;gap:4px;font-size:10px}}
   /* tiers */
   .curr{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}
   .curr button{background:transparent;border:1px solid var(--line);color:var(--fg);font:700 12px var(--sans);letter-spacing:.12em;padding:10px 16px;border-radius:30px;cursor:pointer}
-  .curr button.on{background:var(--gold);color:#120d02;border-color:var(--gold)}
-  .tier{display:grid;grid-template-columns:1.2fr 1fr auto;gap:24px;align-items:center;padding:30px 26px;border-radius:18px;background:rgba(255,255,255,.06);margin-bottom:12px;transition:background .3s,box-shadow .3s}
+  .curr button.on{background:#fff;color:#1c1a18;border-color:#fff}
+  .tier{display:grid;grid-template-columns:1.2fr 1fr auto 46px;gap:24px;align-items:center;position:relative;padding:30px 26px;border-radius:18px;background:rgba(255,255,255,.06);margin-bottom:12px;transition:background .3s,box-shadow .3s}
   .tier:hover{background:rgba(255,255,255,.1);box-shadow:inset 4px 0 0 var(--gold)}
   .tier .n{font-family:var(--display);font-size:clamp(26px,3vw,44px);font-weight:800;letter-spacing:-.02em}
   .tier .n small{display:block;font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-top:10px}
   .tier .d{color:var(--muted);font-size:16px;line-height:1.5}
   .tier .p{font:700 clamp(22px,2vw,30px) var(--sans);white-space:nowrap;text-align:right}
   .tier .p small{display:block;font-size:11px;color:var(--grey);letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-  .tier.elite{background:var(--gold);color:#120d02;--muted:rgba(18,13,2,.8);--grey:rgba(18,13,2,.65)}
+  .tier.elite{background:#ece7dc;color:#1c1a18;--muted:rgba(28,26,24,.8);--grey:rgba(28,26,24,.68)}.tier.elite:hover{background:#f6f2e9}
+  .tier .go{width:46px;height:46px;border-radius:50%;background:var(--gold);color:#120d02;display:grid;place-items:center;font-size:20px}
   .tnote{color:var(--grey);font-size:13px;margin-top:18px;max-width:70ch;line-height:1.5}
-  @media(max-width:800px){.tier{grid-template-columns:1fr;gap:10px}.tier .p{text-align:left}}
+  @media(max-width:800px){.tier{grid-template-columns:1fr;gap:10px}.tier .p{text-align:left}.tier .go{position:absolute;right:20px;bottom:26px}}
   /* faq */
   .faq{max-width:1000px}
   .faq details{border-top:1px solid var(--line);padding:24px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
   .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:var(--display);font-weight:600;font-size:clamp(19px,2vw,26px)}
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:'+';color:var(--accent);transition:transform .3s}
+  .faq summary::after{content:'+';color:var(--gold);transition:transform .3s}
   .faq details[open] summary::after{transform:rotate(45deg)}
   .faq p{color:var(--muted);margin:14px 0 0;font-size:17px;line-height:1.6}
   /* close */
@@ -219,7 +217,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   .close::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.35),rgba(0,0,0,.85))}
   .close .in{position:relative;z-index:2;padding:0 24px}
   .close h2{font-family:var(--display);font-weight:800;font-stretch:112%;font-size:clamp(48px,9vw,160px);line-height:.95;letter-spacing:-.03em;margin:18px 0 36px}
-  .close h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold)}
+  .close h2 em{font-family:var(--serif);font-style:italic;font-weight:500}
   .float{position:fixed;z-index:45;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,160%);transition:transform .5s cubic-bezier(.2,.8,.2,1);background:var(--gold);color:#120d02;font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:15px 24px;border-radius:40px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
   .float.on{transform:translate(-50%,0)}
   /* phones: a solid bar, so the button never sits on top of words */
@@ -237,26 +235,9 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   .sheet iframe{width:100%;height:100%;border:0;display:block}
   .sheet-x{position:absolute;top:14px;right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.6);color:#fff;font-size:24px;cursor:pointer}
   body.lock{overflow:hidden}
-  /* LOOK: calm (charcoal, stone, gold). Switched on with PUBLIC_LOOK=calm */
-  .calm .manifesto,.calm #results,.calm #faq{--bg:#161618}.calm #proof,.calm #sessions,.calm #coaches,.calm #programmes{--bg:#0f0f10}.calm .sgrid{--line:rgba(255,255,255,.14)}
-  .calm .s-navy{--bg:#161618}.calm #programmes{--bg:#0f0f10}
-  .calm .s{--accent:var(--gold)}
-  .calm :is(#system,#community,.stats){--bg:#f4f3ef;--fg:#161618;--line:rgba(0,0,0,.14);--muted:rgba(22,22,24,.8);--grey:rgba(22,22,24,.66);--accent:#161618}
-  .calm .marquee{--bg:#0f0f10;--fg:#f4f3ef;border-block:1px solid rgba(255,255,255,.14)}
-  .calm .pillar{background:#fff;color:#161618;border:1px solid rgba(0,0,0,.14);border-radius:4px}
-  .calm .sec-h em,.calm .manifesto em,.calm .close h2 em{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit;color:inherit}
-  .calm #proof .sec-h em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold)}
-  .calm .tcard blockquote{font-family:var(--display);font-style:normal;font-weight:700;font-size:clamp(20px,2vw,28px)}
-  .calm :is(.ba-pair,.clip,.step,.tier,.card .frame,.tcard .frame,.cc .ph){border-radius:4px}
-  .calm .ba-img{background:#0f0f10}.calm .clip{background:#161618}.calm .cc .ph{background:#161618}.calm .cc .ph-empty{background:#161618;border:1px solid rgba(255,255,255,.14)}
-  .calm .menu{background:#0f0f10}.calm .m-main a.gear span{font-family:inherit;font-style:normal;font-weight:inherit}
-  .calm .tier{border:1px solid rgba(255,255,255,.14);background:#121212}.calm .tier:hover{box-shadow:none;border-color:var(--gold)}
-  .calm .tier.elite{background:#1a1a1c;color:#fff;border-color:var(--gold);--muted:rgba(255,255,255,.8);--grey:rgba(255,255,255,.66)}
-  .calm .tier[data-tier=semi]{background:#111b2e}.calm .tier[data-tier=community]{background:#f7f7f5;color:#161618;--muted:rgba(22,22,24,.8);--grey:rgba(22,22,24,.66)}
-
 </style>
 </head>
-<body class={import.meta.env.PUBLIC_LOOK === 'calm' ? 'no-js calm' : 'no-js'}>
+<body class="no-js">
   <header class="nav" id="nav">
     <a class="brand" href={u('/')}><img src={u('/img/logo.png')} alt="Alpha Coaching" /><span>Alpha Coaching</span></a>
     <nav class="links"><a href="#system" data-i18n="nav.system">{t('nav.system')}</a><a href="#coaches" data-i18n="nav.coaches">{t('nav.coaches')}</a><a href="#sessions" data-i18n="nav.sessions">{t('nav.sessions')}</a><a href="#programmes" data-i18n="nav.programmes">{t('nav.programmes')}</a><a href="#community" data-i18n="nav.community">{t('nav.community')}</a><a href="#faq" data-i18n="nav.faq">{t('nav.faq')}</a></nav>
@@ -304,20 +285,20 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     </div>
   </section>
 
-  <section class="s s-blue manifesto"><div class="wrap"><p id="manifesto" data-i18n="manifesto" set:html={t('manifesto')} /></div></section>
+  <section class="s s-char manifesto"><div class="wrap"><p id="manifesto" data-i18n="manifesto" set:html={t('manifesto')} /></div></section>
 
-  <div class="s s-gold marquee" aria-hidden="true"><div class="mq" id="mq">{[0,1,2,3].map(() => <span data-i18n="marquee">{t('marquee')}</span>)}</div></div>
+  <div class="s s-stone marquee" aria-hidden="true"><div class="mq" id="mq">{[0,1,2,3].map(() => <span data-i18n="marquee">{t('marquee')}</span>)}</div></div>
 
-  <section class="s s-teal" id="system"><div class="wrap">
+  <section class="s s-pine" id="system"><div class="wrap">
     <div class="eyebrow" data-i18n="what.eyebrow">{t('what.eyebrow')}</div>
     <h2 class="sec-h rv" data-i18n="what.h" set:html={t('what.h')} />
     <p class="lede" data-i18n="what.p">{t('what.p')}</p>
     <div class="pillars">
-      {[['#17327f',1],['#c8452b',2],['#2a0f57',3],['#0b1d55',4]].map(([c,n]) => <div class="pillar" style={`--pc:${c}`}><i>0{n}</i><h3 data-i18n={`p${n}.h`}>{t(`p${n}.h`)}</h3><p data-i18n={`p${n}.p`}>{t(`p${n}.p`)}</p></div>)}
+      {[1,2,3,4].map(n => <div class="pillar"><i>0{n}</i><h3 data-i18n={`p${n}.h`}>{t(`p${n}.h`)}</h3><p data-i18n={`p${n}.p`}>{t(`p${n}.p`)}</p></div>)}
     </div>
   </div></section>
 
-  <section class="s s-black" id="proof"><div class="wrap">
+  <section class="s s-char" id="proof"><div class="wrap">
     <div class="eyebrow" data-i18n="proof.eyebrow">{t('proof.eyebrow')}</div>
     <h2 class="sec-h rv" data-i18n="proof.h" set:html={t('proof.h')} />
     <div class="tgrid">
@@ -326,7 +307,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     </div>
   </div></section>
 
-  <section class="s s-wine" id="results"><div class="wrap">
+  <section class="s s-plum" id="results"><div class="wrap">
     <div class="eyebrow" data-i18n="res.eyebrow">{t('res.eyebrow')}</div>
     <h2 class="sec-h rv" data-i18n="res.h" set:html={t('res.h')} />
     <p class="lede" data-i18n="res.p">{t('res.p')}</p>
@@ -341,7 +322,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     </div>
   </div></section>
 
-  <section class="s s-purple" id="sessions"><div class="wrap">
+  <section class="s s-pine" id="sessions"><div class="wrap">
     <div class="eyebrow" data-i18n="sess.eyebrow">{t('sess.eyebrow')}</div>
     <h2 class="sec-h rv" data-i18n="sess.h" set:html={t('sess.h')} />
     <p class="lede" data-i18n="sess.p">{t('sess.p')}</p>
@@ -349,17 +330,17 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     <div class="swipe">← Swipe →</div>
   </div></section>
 
-  <section class="s s-gold stats">
+  <section class="s s-stone stats">
     {site.stats.map((s, i) => <div class="stat"><b class="count" data-to={s.value.replace('+', '')} data-suffix={s.value.includes('+') ? '+' : ''}>0</b><span data-i18n={`stat.${i + 1}`}>{t(`stat.${i + 1}`)}</span></div>)}
   </section>
 
-  <section class="s s-navy"><div class="wrap">
+  <section class="s s-char"><div class="wrap">
     <div class="eyebrow" data-i18n="steps.eyebrow">{t('steps.eyebrow')}</div>
     <h2 class="sec-h rv" data-i18n="steps.h" set:html={t('steps.h')} />
     <div class="sgrid">{[1,2,3].map(n => <div class="step"><b>0{n}</b><h3 data-i18n={`s${n}.h`}>{t(`s${n}.h`)}</h3><p data-i18n={`s${n}.p`}>{t(`s${n}.p`)}</p></div>)}</div>
   </div></section>
 
-  <section class="s s-black" id="coaches"><div class="wrap">
+  <section class="s s-plum" id="coaches"><div class="wrap">
     <div class="eyebrow" data-i18n="co.eyebrow">{t('co.eyebrow')}</div>
     <h2 class="sec-h rv" data-i18n="co.h" set:html={t('co.h')} />
     <p class="lede" data-i18n="co.p">{t('co.p')}</p>
@@ -369,13 +350,13 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
     </div>
   </div></section>
 
-  <section class="s s-coral" id="community"><div class="wrap">
+  <section class="s s-pine" id="community"><div class="wrap">
     <div class="eyebrow" data-i18n="com.eyebrow">{t('com.eyebrow')}</div>
     <h2 class="sec-h rv" data-i18n="com.h" set:html={t('com.h')} />
     <div class="cards">{cards.map(([k, c, l]) => <a class="card" href={u(`/gallery/${l}`)}><div class="frame"><img {...(k.startsWith('gala') || k === 'community' ? g(k) : img(k))} sizes="(max-width:800px) 50vw, 33vw" alt="" loading="lazy" /></div><div class="cap"><span data-i18n={c}>{t(c)}</span><i data-i18n="com.view">{t('com.view')}</i></div></a>)}</div>
   </div></section>
 
-  <section class="s s-navy" id="programmes"><div class="wrap">
+  <section class="s s-char" id="programmes"><div class="wrap">
     <div class="eyebrow" data-i18n="tiers.eyebrow">{t('tiers.eyebrow')}</div>
     <h2 class="sec-h rv" style="margin-bottom:40px" data-i18n="tiers.h" set:html={t('tiers.h')} />
     <div class="curr" id="curr">{['RWF','USD','EUR','GBP','KES'].map((c, i) => <button type="button" data-c={c} class={i === 0 ? 'on' : ''}>{c}</button>)}</div>
@@ -384,12 +365,13 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
         <div class="n">{tr.name}<small data-i18n={`tier.${tr.id}.tag`}>{t(`tier.${tr.id}.tag`)}</small></div>
         <div class="d" data-i18n={`tier.${tr.id}.pitch`}>{t(`tier.${tr.id}.pitch`)}</div>
         <div class="p"><span class="price" data-rwf={rwfNum(tr.price)}>{tr.price} RWF</span><small data-i18n="tiers.per">{t('tiers.per')}</small></div>
+        <span class="go" aria-hidden="true">→</span>
       </a>
     ))}
     <p class="tnote" data-i18n="tiers.note">{t('tiers.note')}</p>
   </div></section>
 
-  <section class="s s-purple" id="faq"><div class="wrap faq">
+  <section class="s s-plum" id="faq"><div class="wrap faq">
     <div class="eyebrow" style="margin-bottom:28px" data-i18n="faq.eyebrow">{t('faq.eyebrow')}</div>
     {faqKeys.map(n => <details><summary data-i18n={`faq.q${n}`}>{t(`faq.q${n}`)}</summary><p data-i18n={`faq.a${n}`}>{t(`faq.a${n}`)}</p></details>)}
   </div></section>
@@ -554,7 +536,7 @@ const cards = [['community', 'com.c1', 'anniversary'], ['gala-group', 'com.c2', 
   document.querySelectorAll('.clip video').forEach(v => io.observe(v));
   // counters
   document.querySelectorAll('.count').forEach(el => { const o = { v: 0 }; gsap.to(o, { v: +el.dataset.to, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' }, onUpdate: () => el.textContent = Math.round(o.v) + el.dataset.suffix }); });
-  // steps: cards stagger, gold line draws
+  // steps: cards stagger, line draws
   document.querySelectorAll('.step').forEach((s, i) => {
     gsap.from(s, { x: 60, opacity: 0, duration: 1, delay: i * 0.12, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 85%', onEnter: () => setTimeout(() => s.classList.add('lit'), 300 + i * 150) } });
   });
